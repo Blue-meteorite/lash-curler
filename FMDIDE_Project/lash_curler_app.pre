@@ -1,0 +1,378 @@
+
+# 1 "lash_curler_app.c"
+
+# 5 "project_types.h"
+typedef unsigned char uchar;
+
+
+typedef unsigned int uint;
+
+
+typedef unsigned long ulong;
+
+
+typedef unsigned char bool_t;
+
+# 6 "lash_curler_app.h"
+void LashCurlerApp_Init(void);
+void LashCurlerApp_Task(void);
+
+# 185 "board_config.h"
+typedef enum
+{
+HEAT_LEVEL_1 = 0,
+HEAT_LEVEL_2,
+HEAT_LEVEL_3
+} HeatLevel_t;
+
+# 6 "ft61_board.h"
+typedef enum
+{
+LED_COLOR_OFF = 0,
+LED_COLOR_GREEN,
+LED_COLOR_BLUE
+} LedColor_t;
+
+typedef enum
+{
+CHARGE_STATE_IDLE = 0,
+CHARGE_STATE_ACTIVE,
+CHARGE_STATE_FULL
+} ChargeState_t;
+
+typedef enum
+{
+MODE_SELECT_NONE = 0,
+MODE_SELECT_GREEN,
+MODE_SELECT_BLUE
+} ModeSelect_t;
+
+
+void FT61_Board_DelayMs(uchar timeMs);
+
+
+void FT61_Board_PowerInitial(void);
+
+
+void FT61_Board_Timer0Initial(void);
+
+
+void FT61_Board_AdcInitial(void);
+
+
+ulong FT61_Board_GetTickMs(void);
+
+
+uchar FT61_Board_ReadPowerKeyPressed(void);
+
+
+ModeSelect_t FT61_Board_ReadModeSelect(void);
+
+
+ChargeState_t FT61_Board_GetChargeState(void);
+
+
+uchar FT61_Board_ReadTopTemperatureC(void);
+
+
+uchar FT61_Board_ReadBottomTemperatureC(void);
+
+
+void FT61_Board_SetTopHeaterEnabled(uchar enabled);
+
+
+void FT61_Board_SetBottomHeaterEnabled(uchar enabled);
+
+
+void FT61_Board_SetLed(uchar ledIndex, LedColor_t color);
+
+# 6 "lash_curler_app.c"
+typedef enum
+{
+APP_STATE_OFF = 0,
+APP_STATE_ON
+} AppState_t;
+
+typedef struct
+{
+uchar stablePressed;
+uchar debounceTicks;
+ulong pressStartMs;
+uchar longPressReported;
+uchar shortPressEvent;
+uchar longPressEvent;
+} PowerKey_t;
+
+typedef struct
+{
+AppState_t state;
+ModeSelect_t mode;
+HeatLevel_t level;
+ulong lastTaskMs;
+ulong marqueeLastMs;
+uchar marqueeIndex;
+PowerKey_t powerKey;
+} LashCurlerContext_t;
+
+static LashCurlerContext_t g_lashCurlerApp;
+
+
+static void App_SetAllHeatersOff(void)
+{
+FT61_Board_SetTopHeaterEnabled(0U);
+FT61_Board_SetBottomHeaterEnabled(0U);
+}
+
+
+static LedColor_t App_GetModeColor(ModeSelect_t mode)
+{
+if (mode == MODE_SELECT_GREEN) {
+return LED_COLOR_GREEN;
+}
+
+if (mode == MODE_SELECT_BLUE) {
+return LED_COLOR_BLUE;
+}
+
+return LED_COLOR_OFF;
+}
+
+
+static void App_SetAllLedsOff(void)
+{
+uchar ledIndex;
+
+for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+FT61_Board_SetLed(ledIndex, LED_COLOR_OFF);
+}
+}
+
+
+static void App_ShowHeatLevel(ModeSelect_t mode, HeatLevel_t level)
+{
+uchar ledIndex;
+LedColor_t ledColor;
+
+ledColor = App_GetModeColor(mode);
+
+for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+if (ledIndex <= (uchar)level) {
+FT61_Board_SetLed(ledIndex, ledColor);
+} else {
+FT61_Board_SetLed(ledIndex, LED_COLOR_OFF);
+}
+}
+}
+
+
+static void App_ShowChargeState(ChargeState_t chargeState, ulong nowMs)
+{
+uchar ledIndex;
+
+if (chargeState == CHARGE_STATE_FULL) {
+for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+FT61_Board_SetLed(ledIndex, LED_COLOR_BLUE);
+}
+return;
+}
+
+if (chargeState == CHARGE_STATE_ACTIVE) {
+if ((nowMs - g_lashCurlerApp.marqueeLastMs) >= 200UL) {
+g_lashCurlerApp.marqueeLastMs = nowMs;
+g_lashCurlerApp.marqueeIndex++;
+if (g_lashCurlerApp.marqueeIndex >= 3U) {
+g_lashCurlerApp.marqueeIndex = 0;
+}
+}
+
+for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+if (ledIndex == g_lashCurlerApp.marqueeIndex) {
+FT61_Board_SetLed(ledIndex, LED_COLOR_BLUE);
+} else {
+FT61_Board_SetLed(ledIndex, LED_COLOR_OFF);
+}
+}
+return;
+}
+
+App_SetAllLedsOff();
+}
+
+
+static void App_UpdatePowerKey(ulong nowMs)
+{
+uchar rawPressed;
+PowerKey_t *powerKey;
+
+rawPressed = FT61_Board_ReadPowerKeyPressed();
+powerKey = &g_lashCurlerApp.powerKey;
+powerKey->shortPressEvent = 0U;
+powerKey->longPressEvent = 0U;
+
+if (rawPressed != powerKey->stablePressed) {
+powerKey->debounceTicks++;
+if (powerKey->debounceTicks >= 3U) {
+powerKey->stablePressed = rawPressed;
+powerKey->debounceTicks = 0;
+
+if (powerKey->stablePressed == 1U) {
+powerKey->pressStartMs = nowMs;
+powerKey->longPressReported = 0U;
+} else if (powerKey->longPressReported == 0U) {
+powerKey->shortPressEvent = 1U;
+}
+}
+} else {
+powerKey->debounceTicks = 0;
+}
+
+if ((powerKey->stablePressed == 1U) &&
+(powerKey->longPressReported == 0U) &&
+((nowMs - powerKey->pressStartMs) >= 1000UL)) {
+powerKey->longPressReported = 1U;
+powerKey->longPressEvent = 1U;
+}
+}
+
+
+static void App_PowerOn(ModeSelect_t mode)
+{
+g_lashCurlerApp.state = APP_STATE_ON;
+g_lashCurlerApp.mode = mode;
+g_lashCurlerApp.level = HEAT_LEVEL_1;
+}
+
+
+static void App_PowerOff(void)
+{
+g_lashCurlerApp.state = APP_STATE_OFF;
+g_lashCurlerApp.mode = MODE_SELECT_NONE;
+g_lashCurlerApp.level = HEAT_LEVEL_1;
+App_SetAllHeatersOff();
+App_SetAllLedsOff();
+}
+
+
+static void App_CycleHeatLevel(void)
+{
+switch (g_lashCurlerApp.level) {
+case HEAT_LEVEL_1:
+g_lashCurlerApp.level = HEAT_LEVEL_2;
+break;
+
+case HEAT_LEVEL_2:
+g_lashCurlerApp.level = HEAT_LEVEL_3;
+break;
+
+case HEAT_LEVEL_3:
+default:
+g_lashCurlerApp.level = HEAT_LEVEL_1;
+break;
+}
+}
+
+
+static void App_UpdateHeating(void)
+{
+uchar currentTopTempC;
+uchar currentBottomTempC;
+uchar targetTempC;
+
+currentTopTempC = FT61_Board_ReadTopTemperatureC();
+currentBottomTempC = FT61_Board_ReadBottomTemperatureC();
+targetTempC = (((g_lashCurlerApp.level) == HEAT_LEVEL_3) ? 75U : (((g_lashCurlerApp.level) == HEAT_LEVEL_2) ? 65U : 55U));
+
+if (currentTopTempC >= (uchar)(targetTempC + 2U)) {
+FT61_Board_SetTopHeaterEnabled(0U);
+} else if (currentTopTempC <= (uchar)(targetTempC - 2U)) {
+FT61_Board_SetTopHeaterEnabled(1U);
+}
+
+if (currentBottomTempC >= (uchar)(targetTempC + 2U)) {
+FT61_Board_SetBottomHeaterEnabled(0U);
+} else if (currentBottomTempC <= (uchar)(targetTempC - 2U)) {
+FT61_Board_SetBottomHeaterEnabled(1U);
+}
+}
+
+
+static void App_RunStateMachine(ulong nowMs)
+{
+ChargeState_t chargeState;
+ModeSelect_t modeSelect;
+
+chargeState = FT61_Board_GetChargeState();
+modeSelect = FT61_Board_ReadModeSelect();
+App_UpdatePowerKey(nowMs);
+
+if (chargeState != CHARGE_STATE_IDLE) {
+App_SetAllHeatersOff();
+g_lashCurlerApp.state = APP_STATE_OFF;
+g_lashCurlerApp.mode = MODE_SELECT_NONE;
+g_lashCurlerApp.level = HEAT_LEVEL_1;
+App_ShowChargeState(chargeState, nowMs);
+return;
+}
+
+if (g_lashCurlerApp.state == APP_STATE_OFF) {
+App_SetAllHeatersOff();
+App_SetAllLedsOff();
+
+if (g_lashCurlerApp.powerKey.longPressEvent == 1U) {
+if ((modeSelect == MODE_SELECT_GREEN) || (modeSelect == MODE_SELECT_BLUE)) {
+App_PowerOn(modeSelect);
+}
+}
+return;
+}
+
+if (g_lashCurlerApp.powerKey.longPressEvent == 1U) {
+App_PowerOff();
+return;
+}
+
+if (g_lashCurlerApp.powerKey.shortPressEvent == 1U) {
+App_CycleHeatLevel();
+}
+
+if ((modeSelect != MODE_SELECT_GREEN) && (modeSelect != MODE_SELECT_BLUE)) {
+App_PowerOff();
+return;
+}
+
+g_lashCurlerApp.mode = modeSelect;
+App_UpdateHeating();
+App_ShowHeatLevel(g_lashCurlerApp.mode, g_lashCurlerApp.level);
+}
+
+
+void LashCurlerApp_Init(void)
+{
+g_lashCurlerApp.state = APP_STATE_OFF;
+g_lashCurlerApp.mode = MODE_SELECT_NONE;
+g_lashCurlerApp.level = HEAT_LEVEL_1;
+g_lashCurlerApp.lastTaskMs = 0;
+g_lashCurlerApp.marqueeLastMs = 0;
+g_lashCurlerApp.marqueeIndex = 0;
+g_lashCurlerApp.powerKey.stablePressed = 0U;
+g_lashCurlerApp.powerKey.debounceTicks = 0;
+g_lashCurlerApp.powerKey.pressStartMs = 0;
+g_lashCurlerApp.powerKey.longPressReported = 0U;
+g_lashCurlerApp.powerKey.shortPressEvent = 0U;
+g_lashCurlerApp.powerKey.longPressEvent = 0U;
+App_PowerOff();
+}
+
+
+void LashCurlerApp_Task(void)
+{
+ulong nowMs;
+
+nowMs = FT61_Board_GetTickMs();
+if ((nowMs - g_lashCurlerApp.lastTaskMs) < 10UL) {
+return;
+}
+
+g_lashCurlerApp.lastTaskMs = nowMs;
+App_RunStateMachine(nowMs);
+}

@@ -1,0 +1,811 @@
+%CMF
+# %PSECTS Section
+# For each object file, details of its psects are enumerated here.
+# The begining of the section is indicated by %PSECTS.  The first
+# line indicates the name of the first object file, e.g.
+#    $foo.obj
+# Each line that follows describes a psect in that object file, until
+# the next object file.  The lines that describe a psect have the
+# format:
+#    <psect name> <class name> <space> <link address> <load addresses> <length> <delta>
+# All addresses and the length are given in unqualified hexadecimal
+# in delta units.  Any other numeric values are decimal.
+%PSECTS
+$C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+reset_vec CODE 0 0 0 3 2
+end_init CODE 0 C C 3 2
+$lashcurler_ft61fc6x.obj
+cinit CODE 0 F F D 2
+text18 CODE 0 1C 1C 368 2
+text32 CODE 0 419 419 B 2
+text33 CODE 0 384 384 34 2
+text34 CODE 0 3B8 3B8 28 2
+text36 CODE 0 402 402 17 2
+maintext CODE 0 3E0 3E0 22 2
+cstackCOMMON COMMON 1 70 70 9 1
+cstackBANK0 BANK0 1 3B 3B 18 1
+intentry CODE 0 4 4 8 2
+bssBANK0 BANK0 1 20 20 1B 1
+clrtext CODE 0 424 424 8 2
+bssCOMMON COMMON 1 79 79 2 1
+# %UNUSED Section
+# This section enumerates the unused ranges of each CLASS. Each entry
+# is described on a single line as follows:
+#    <class name> <range> <delta>
+# Addresses given in the range are in hexadecimal and units of delta.
+%UNUSED
+RAM 53-6F 1
+RAM A0-EF 1
+RAM 120-16F 1
+RAM 1A0-1EF 1
+BANK0 53-6F 1
+BANK1 A0-EF 1
+BANK2 120-16F 1
+BANK3 1A0-1EF 1
+CONST 3-3 2
+CONST 42C-17FF 2
+ENTRY 3-3 2
+ENTRY 42C-17FF 2
+IDLOC 2000-2003 2
+STACK A0-EF 1
+CODE 3-3 2
+CODE 42C-17FF 2
+SFR0 0-1F 1
+SFR1 80-9F 1
+SFR2 100-11F 1
+SFR3 180-19F 1
+COMMON 7B-7D 1
+CONFIG 2007-2007 2
+EEDATA 2100-216F 2
+STRCODE 3-3 2
+STRCODE 42C-17FF 2
+STRING 3-3 2
+STRING 42C-17FF 2
+# %LINETAB Section
+# This section enumerates the file/line to address mappings.
+# The beginning of the section is indicated by %LINETAB.
+# The first line indicates the name of the first object file, e.g.
+#   $foo.obj
+# Each line that follows describes a single mapping until the next
+# object file.  Mappings have the following format:
+#    <address> <psect name> <class name> ><line number>:<file name>
+# The address is absolute and given given in unqualified hex 
+# in delta units of the psect. All mappings within an object file
+# are in ascending order of addresses.
+# All other numeric values are in decimal.
+%LINETAB
+$lashcurler_ft61fc6x.obj
+F cinit CODE >193:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+F cinit CODE >196:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+F cinit CODE >239:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+10 cinit CODE >234:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+11 cinit CODE >235:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+12 cinit CODE >238:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+13 cinit CODE >240:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+14 cinit CODE >241:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+15 cinit CODE >242:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+18 cinit CODE >248:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+18 cinit CODE >250:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+19 cinit CODE >251:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+4 intentry CODE >103:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+402 text36 CODE >103:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+402 text36 CODE >105:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+405 text36 CODE >106:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+406 text36 CODE >107:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+409 text36 CODE >108:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+412 text36 CODE >110:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3B8 text34 CODE >167:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3B8 text34 CODE >169:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3BA text34 CODE >171:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3BC text34 CODE >172:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3BD text34 CODE >174:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3BE text34 CODE >175:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3C1 text34 CODE >176:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3C2 text34 CODE >177:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3C5 text34 CODE >179:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3C7 text34 CODE >180:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3C8 text34 CODE >181:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3C9 text34 CODE >182:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3CA text34 CODE >183:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3CB text34 CODE >184:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3CC text34 CODE >185:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3CD text34 CODE >186:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3CF text34 CODE >112:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3D0 text34 CODE >117:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3D5 text34 CODE >118:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3D6 text34 CODE >119:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3D7 text34 CODE >120:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3D8 text34 CODE >121:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3D9 text34 CODE >118:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3DE text34 CODE >117:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+384 text33 CODE >126:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+384 text33 CODE >128:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+388 text33 CODE >129:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+389 text33 CODE >131:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+38B text33 CODE >132:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+38C text33 CODE >133:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+38D text33 CODE >134:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+38E text33 CODE >136:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+391 text33 CODE >137:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+393 text33 CODE >138:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+395 text33 CODE >139:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+397 text33 CODE >141:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+39A text33 CODE >142:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+39E text33 CODE >143:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3A0 text33 CODE >144:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3A2 text33 CODE >145:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3A3 text33 CODE >146:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3A4 text33 CODE >147:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3A5 text33 CODE >148:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3A6 text33 CODE >149:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3A7 text33 CODE >150:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3AA text33 CODE >152:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3AE text33 CODE >153:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3B3 text33 CODE >154:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3B5 text33 CODE >155:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+3B7 text33 CODE >156:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+419 text32 CODE >158:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+419 text32 CODE >160:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+41C text32 CODE >161:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+41E text32 CODE >162:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+41F text32 CODE >163:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+422 text32 CODE >164:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+423 text32 CODE >165:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1C text18 CODE >265:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+1C text18 CODE >267:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+1E text18 CODE >270:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+1F text18 CODE >267:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+20 text18 CODE >268:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+21 text18 CODE >269:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+22 text18 CODE >270:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+23 text18 CODE >271:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+24 text18 CODE >270:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2C text18 CODE >271:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2D text18 CODE >275:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2E text18 CODE >271:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+35 text18 CODE >272:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+36 text18 CODE >273:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+37 text18 CODE >274:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+38 text18 CODE >275:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+40 text18 CODE >276:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+41 text18 CODE >277:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+42 text18 CODE >278:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+43 text18 CODE >279:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+44 text18 CODE >283:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+44 text18 CODE >287:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+4F text18 CODE >288:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+77 text18 CODE >292:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+7F text18 CODE >293:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+88 text18 CODE >189:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+88 text18 CODE >191:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+92 text18 CODE >192:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+93 text18 CODE >162:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+93 text18 CODE >164:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+94 text18 CODE >165:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+95 text18 CODE >166:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+96 text18 CODE >167:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+99 text18 CODE >168:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+9A text18 CODE >67:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+9B text18 CODE >72:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+9F text18 CODE >74:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+A0 text18 CODE >75:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+A4 text18 CODE >76:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+A7 text18 CODE >78:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+AC text18 CODE >74:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+B2 text18 CODE >43:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+B3 text18 CODE >45:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+B5 text18 CODE >46:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+B6 text18 CODE >49:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+B9 text18 CODE >50:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+BA text18 CODE >53:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+BB text18 CODE >215:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+BB text18 CODE >220:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+BF text18 CODE >221:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+C3 text18 CODE >222:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+CE text18 CODE >224:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+D1 text18 CODE >225:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+D4 text18 CODE >226:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+D5 text18 CODE >227:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+D6 text18 CODE >228:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+D7 text18 CODE >229:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+E1 text18 CODE >233:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+E4 text18 CODE >234:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+E7 text18 CODE >235:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+EA text18 CODE >237:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+EC text18 CODE >238:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+F3 text18 CODE >239:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+F5 text18 CODE >245:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+F7 text18 CODE >246:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+F8 text18 CODE >250:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+FA text18 CODE >251:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+FD text18 CODE >254:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+104 text18 CODE >259:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+106 text18 CODE >260:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+109 text18 CODE >261:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+10D text18 CODE >36:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+10D text18 CODE >38:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+111 text18 CODE >39:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+113 text18 CODE >57:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+113 text18 CODE >61:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+114 text18 CODE >62:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+119 text18 CODE >61:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+11F text18 CODE >84:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+120 text18 CODE >88:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+123 text18 CODE >89:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+124 text18 CODE >90:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+12A text18 CODE >89:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+130 text18 CODE >95:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+132 text18 CODE >96:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+15A text18 CODE >97:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+162 text18 CODE >99:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+163 text18 CODE >98:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+164 text18 CODE >99:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+166 text18 CODE >100:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+167 text18 CODE >102:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+167 text18 CODE >104:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+168 text18 CODE >105:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+16C text18 CODE >106:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+16F text18 CODE >108:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+174 text18 CODE >104:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+17A text18 CODE >114:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+17B text18 CODE >251:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+17C text18 CODE >253:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+186 text18 CODE >285:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+187 text18 CODE >255:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+189 text18 CODE >256:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+18D text18 CODE >257:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+18F text18 CODE >258:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+190 text18 CODE >257:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+192 text18 CODE >258:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+196 text18 CODE >260:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+199 text18 CODE >265:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+19B text18 CODE >266:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1A0 text18 CODE >267:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1A2 text18 CODE >268:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1A3 text18 CODE >267:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1A5 text18 CODE >268:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1AA text18 CODE >270:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1AE text18 CODE >276:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1B0 text18 CODE >277:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1B5 text18 CODE >278:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1B7 text18 CODE >279:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1B8 text18 CODE >278:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1BA text18 CODE >279:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1BF text18 CODE >281:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1C3 text18 CODE >45:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1C4 text18 CODE >47:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1CF text18 CODE >64:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1D0 text18 CODE >49:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1D4 text18 CODE >50:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1D6 text18 CODE >54:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1DA text18 CODE >55:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1DC text18 CODE >60:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1E0 text18 CODE >61:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1E2 text18 CODE >15:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1E3 text18 CODE >17:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1EC text18 CODE >18:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1ED text18 CODE >25:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1EE text18 CODE >27:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1F7 text18 CODE >28:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1F8 text18 CODE >241:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+1F9 text18 CODE >243:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+202 text18 CODE >244:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+203 text18 CODE >172:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+203 text18 CODE >174:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+204 text18 CODE >175:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+204 text18 CODE >176:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+206 text18 CODE >177:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+207 text18 CODE >180:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+209 text18 CODE >181:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+20A text18 CODE >185:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+20B text18 CODE >186:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+20C text18 CODE >174:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+217 text18 CODE >188:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+218 text18 CODE >191:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+218 text18 CODE >197:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+21D text18 CODE >198:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+222 text18 CODE >199:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+238 text18 CODE >201:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+23C text18 CODE >202:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+23E text18 CODE >203:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+245 text18 CODE >204:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+249 text18 CODE >207:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+24E text18 CODE >208:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+250 text18 CODE >209:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+257 text18 CODE >210:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+259 text18 CODE >246:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+25A text18 CODE >248:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+263 text18 CODE >249:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+264 text18 CODE >235:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+264 text18 CODE >237:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+26D text18 CODE >238:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+272 text18 CODE >229:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+272 text18 CODE >231:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+27A text18 CODE >232:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+27F text18 CODE >66:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+280 text18 CODE >70:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+285 text18 CODE >71:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+28E text18 CODE >72:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+290 text18 CODE >73:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+291 text18 CODE >74:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+292 text18 CODE >75:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+295 text18 CODE >76:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+296 text18 CODE >77:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+29A text18 CODE >79:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+29F text18 CODE >80:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2A0 text18 CODE >82:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2A0 text18 CODE >88:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2A6 text18 CODE >89:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2A7 text18 CODE >92:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2AD text18 CODE >93:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2AE text18 CODE >96:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2B4 text18 CODE >97:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2B5 text18 CODE >100:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+2B6 text18 CODE >118:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2B6 text18 CODE >123:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2BA text18 CODE >124:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2BC text18 CODE >125:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2C0 text18 CODE >126:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2C4 text18 CODE >128:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2CA text18 CODE >129:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2CD text18 CODE >130:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2D1 text18 CODE >131:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2D3 text18 CODE >130:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2D5 text18 CODE >131:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2D7 text18 CODE >132:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2DA text18 CODE >134:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2DE text18 CODE >135:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2EC text18 CODE >136:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2EF text18 CODE >137:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2F5 text18 CODE >138:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2FA text18 CODE >141:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2FB text18 CODE >142:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+2FE text18 CODE >147:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+33A text18 CODE >148:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+33F text18 CODE >149:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+344 text18 CODE >151:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+345 text18 CODE >194:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+345 text18 CODE >196:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+346 text18 CODE >197:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+347 text18 CODE >200:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+348 text18 CODE >216:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+348 text18 CODE >218:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+349 text18 CODE >219:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+34A text18 CODE >222:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+34B text18 CODE >223:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+34C text18 CODE >226:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+34D text18 CODE >203:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+34D text18 CODE >205:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+34E text18 CODE >206:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+34F text18 CODE >209:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+350 text18 CODE >210:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+351 text18 CODE >213:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+352 text18 CODE >20:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+353 text18 CODE >22:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+35C text18 CODE >23:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+35D text18 CODE >30:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+35E text18 CODE >32:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+367 text18 CODE >33:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+368 text18 CODE >40:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+369 text18 CODE >42:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+372 text18 CODE >43:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+373 text18 CODE >35:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+374 text18 CODE >37:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+37D text18 CODE >38:E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+37E text18 CODE >154:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+37F text18 CODE >156:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+381 text18 CODE >157:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+382 text18 CODE >158:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+383 text18 CODE >159:E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+3E0 maintext CODE >5:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+3E0 maintext CODE >7:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+3E6 maintext CODE >8:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+3EB maintext CODE >9:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+3F0 maintext CODE >10:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+3F5 maintext CODE >11:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+3FA maintext CODE >12:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+3FB maintext CODE >15:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+400 maintext CODE >16:E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+424 clrtext CODE >221:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+424 clrtext CODE >222:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+425 clrtext CODE >223:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+425 clrtext CODE >224:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+426 clrtext CODE >225:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+427 clrtext CODE >226:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+428 clrtext CODE >227:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+429 clrtext CODE >228:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+42A clrtext CODE >229:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+42B clrtext CODE >230:C:\Users\ADMINI~1\AppData\Local\Temp\set8.
+# %SYMTAB Section
+# An enumeration of all symbols in the program.
+# The beginning of the section is indicated by %SYMTAB.
+# Each line describes a single symbol as follows:
+#    <label> <value> [-]<load-adj> <class> <space> <psect> <file-name>
+# The value and load-adj are both in unqualified hexadecimal.
+# All other numeric values are in decimal.  The load-adj is the
+# quantity one needs to add to the symbol value in order to obtain the load
+# address of the symbol.  This value may be signed. If the symbol
+# was defined in a psect then <psect> will be "-". File-name
+# is the name of the object file in which the symbol was defined.
+%SYMTAB
+___latbits 2 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_Board_SetBottomHeaterEnabled 4B2 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+App_UpdatePowerKey@rawPressed 76 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__Hspace_0 42C 0 ABS 0 - -
+__Hspace_1 7B 0 ABS 0 - -
+__Hspace_2 0 0 ABS 0 - -
+__Hspace_3 0 0 ABS 0 - -
+__end_of_FT61_Board_ReadModeSelect 6A4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_AdcInitial 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+App_RunStateMachine@nowMs 45 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+_FT61_Board_GetChargeState 690 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Heeprom_data 0 0 EEDATA 3 eeprom_data -
+__Hstrings 0 0 ABS 0 strings -
+_App_SetAllHeatersOff 21A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_ADON 898 0 ABS 0 - lashcurler_ft61fc6x.obj
+_T0IE 5D 0 ABS 0 - lashcurler_ft61fc6x.obj
+_T0IF 5A 0 ABS 0 - lashcurler_ft61fc6x.obj
+_TMR0 1 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPDA 90 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPDB 91 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPDC 92 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPDD 93 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPUA 94 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPUB 95 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPUC 96 0 ABS 0 - lashcurler_ft61fc6x.obj
+_WPUD 97 0 ABS 0 - lashcurler_ft61fc6x.obj
+___sp 0 0 STACK 2 stack C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+_main 7C0 0 CODE 0 maintext lashcurler_ft61fc6x.obj
+btemp 7E 0 ABS 0 - lashcurler_ft61fc6x.obj
+start 18 0 CODE 0 init C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+__size_of_App_PowerOff 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__size_of_main 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__HbssCOMMON 0 0 ABS 0 bssCOMMON -
+FT61_Board_SetDualColorLed@greenEnabled 75 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+_g_ntcBottomRawAdc 24 0 BANK0 1 bssBANK0 lashcurler_ft61fc6x.obj
+__end_of_FT61_SetLed2GreenState 3F0 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_Timer0Initial 848 0 CODE 0 text32 lashcurler_ft61fc6x.obj
+__Hpowerup 0 0 CODE 0 powerup -
+__size_of_FT61_Board_ReadBottomTemperatureC 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+FT61_Board_GetAdcData@adcChannel 75 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__end_of_App_ShowHeatLevel 164 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_FT61_SetLed1BlueState 6BA 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_App_PowerOff 134 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_App_ShowChargeState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+intlevel0 0 0 ENTRY 0 functab C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+intlevel1 0 0 ENTRY 0 functab C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+intlevel2 0 0 ENTRY 0 functab C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+intlevel3 0 0 ENTRY 0 functab C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+intlevel4 0 0 ENTRY 0 functab C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+intlevel5 0 0 ENTRY 0 functab C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+__size_of_FT61_Board_GetTickMs 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__LbssCOMMON 0 0 ABS 0 bssCOMMON -
+FT61_SetLed3GreenState@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__end_of_FT61_SetLed2BlueState 6D0 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+App_SetAllLedsOff@ledIndex 78 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+FT61_Board_SetLed@color 76 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+wtemp0 7E 0 ABS 0 - lashcurler_ft61fc6x.obj
+__Hfunctab 0 0 ENTRY 0 functab -
+FT61_Board_DelayMs@i 73 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+FT61_Board_DelayMs@j 74 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__end_of_FT61_SetLed3BlueState 6E6 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+App_GetModeColor@mode 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__Hclrtext 0 0 ABS 0 clrtext -
+_FT61_SetLed1BlueState 6A4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_ReadModeSelect 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_GetTickMs 126 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_ADCMPH 10F 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ADCON0 113 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ADCON1 114 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ADCON2 115 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ADCON3 116 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ADRESH 112 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ADRESL 111 0 ABS 0 - lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_SetLed 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ANSEL0 11E 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ANSEL1 11F 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ANSEL2 8C 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ANSEL3 8D 0 ABS 0 - lashcurler_ft61fc6x.obj
+_AUXPGE 809 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_SetLed2BlueState 6BA 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_ReadPowerKeyPressed 690 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_FT61_SetLed3BlueState 6D0 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Hpa_nodes0 0 0 ABS 0 pa_nodes0 -
+__end_of_FT61_Board_SetBottomHeaterEnabled 4C8 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_SetTopHeaterEnabled 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_App_ShowChargeState 23E 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Lmaintext 0 0 ABS 0 maintext -
+_GO_DONE 899 0 ABS 0 - lashcurler_ft61fc6x.obj
+App_ShowHeatLevel@mode 3B 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+_INTCON B 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_SetLed1GreenState 3C4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_App_PowerOn 708 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Lpa_nodes0 0 0 ABS 0 pa_nodes0 -
+_g_lashCurlerApp 26 0 BANK0 1 bssBANK0 lashcurler_ft61fc6x.obj
+_LEBCON 10E 0 ABS 0 - lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_GetAdcData 540 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_App_ShowHeatLevel 134 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_FT61_SetLed3GreenState 6E6 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+start_initialization 1E 0 CODE 0 cinit lashcurler_ft61fc6x.obj
+_OPTION 81 0 ABS 0 - lashcurler_ft61fc6x.obj
+_OSCCON 8F 0 ABS 0 - lashcurler_ft61fc6x.obj
+__size_of_App_UpdateHeating 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_Board_GetAdcData 4FE 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_LashCurlerApp_Init 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__size_of_LashCurlerApp_Task 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+clear_ram0 848 0 CODE 0 clrtext lashcurler_ft61fc6x.obj
+__pcstackBANK0 3B 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+_T0CON0 105 0 ABS 0 - lashcurler_ft61fc6x.obj
+FT61_Board_SetTopHeaterEnabled@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+App_UpdatePowerKey@powerKey 77 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+_App_GetModeColor 164 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_FT61_Board_ReadModeSelect 69A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+___int_sp 0 0 STACK 2 stack C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+__end_of_App_CycleHeatLevel 430 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Hbank0 0 0 ABS 0 bank0 -
+__Hbank1 0 0 ABS 0 bank1 -
+__Hbank2 0 0 ABS 0 bank2 -
+__Hbank3 0 0 ABS 0 bank3 -
+__Hcinit 38 0 CODE 0 cinit -
+__Hidloc 0 0 IDLOC 0 idloc -
+__Hstack 0 0 STACK 2 stack -
+__size_of_FT61_SetLed2GreenState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__Hmaintext 0 0 ABS 0 maintext -
+__end_of_FT61_Board_SetLed 386 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Hcommon 0 0 ABS 0 common -
+__Hconfig 0 0 CONFIG 0 config -
+_FT61_Board_ReadPowerKeyPressed 68A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_App_ShowChargeState 2F6 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_DelayMs 7C0 0 CODE 0 text34 lashcurler_ft61fc6x.obj
+__Lbank0 0 0 ABS 0 bank0 -
+__Lbank1 0 0 ABS 0 bank1 -
+__Lbank2 0 0 ABS 0 bank2 -
+__Lbank3 0 0 ABS 0 bank3 -
+__Lcinit 1E 0 CODE 0 cinit -
+__Lidloc 0 0 IDLOC 0 idloc -
+FT61_SetLed2GreenState@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__Lstack 0 0 STACK 2 stack -
+_FT61_Board_ReadBottomTemperatureC 4C8 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+FT61_Board_GetAdcData@adcControlValue 76 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+_FT61_Board_PowerInitial 708 0 CODE 0 text33 lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_SetTopHeaterEnabled 406 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_PowerInitial 770 0 CODE 0 text33 lashcurler_ft61fc6x.obj
+__Habs1 0 0 ABS 0 abs1 -
+__Hcode 0 0 ABS 0 code -
+__Hinit 18 0 CODE 0 init -
+__Hsfr0 0 0 ABS 0 sfr0 -
+__Hsfr1 0 0 ABS 0 sfr1 -
+__Hsfr2 0 0 ABS 0 sfr2 -
+__Hsfr3 0 0 ABS 0 sfr3 -
+__Htext 0 0 ABS 0 text -
+__Labs1 0 0 ABS 0 abs1 -
+__Lcode 0 0 ABS 0 code -
+__Linit 18 0 CODE 0 init -
+__Lsfr0 0 0 ABS 0 sfr0 -
+__Lsfr1 0 0 ABS 0 sfr1 -
+__Lsfr2 0 0 ABS 0 sfr2 -
+__Lsfr3 0 0 ABS 0 sfr3 -
+__Ltext 0 0 ABS 0 text -
+FT61_Board_ConvertNtcToTempC@adcValue 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__size_of_App_SetAllLedsOff 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__LcstackBANK0 0 0 ABS 0 cstackBANK0 -
+App_UpdateHeating@targetTempC 41 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__HcstackCOMMON 0 0 ABS 0 cstackCOMMON -
+_GIE 5F 0 ABS 0 - lashcurler_ft61fc6x.obj
+_ISR 804 0 CODE 0 text36 lashcurler_ft61fc6x.obj
+_PA1 29 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PA2 2A 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PA3 2B 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PB2 32 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PB3 33 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PB4 34 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PB6 36 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PB7 37 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PC0 38 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PC1 39 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PC2 3A 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PC3 3B 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PC7 3F 0 ABS 0 - lashcurler_ft61fc6x.obj
+__S0 42C 0 ABS 0 - -
+__S1 7B 0 ABS 0 - -
+__S2 0 0 ABS 0 - -
+__S3 0 0 ABS 0 - -
+_App_CycleHeatLevel 406 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_ReadTopTemperatureC 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+?_FT61_Board_GetAdcData 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+saved_w 7E 0 ABS 0 - lashcurler_ft61fc6x.obj
+App_ShowChargeState@ledIndex 44 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__size_of_App_RunStateMachine 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_Board_DelayMs 79E 0 CODE 0 text34 lashcurler_ft61fc6x.obj
+App_UpdateHeating@currentBottomTempC 40 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__end_of_App_UpdatePowerKey 68A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_ISR 832 0 CODE 0 text36 lashcurler_ft61fc6x.obj
+__size_of_App_PowerOn 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_SetDualColorLed 3C4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Lintentry 8 0 CODE 0 intentry -
+__end_of_App_GetModeColor 176 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+App_ShowHeatLevel@level 78 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_AdcInitial 79E 0 CODE 0 text34 lashcurler_ft61fc6x.obj
+reset_vec 0 0 CODE 0 reset_vec C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+__end_of_App_UpdateHeating 4B2 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_FT61_SetLed1GreenState 3DA 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__LbssBANK0 0 0 ABS 0 bssBANK0 -
+__size_of_App_GetModeColor 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__size_of_App_SetAllHeatersOff 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+App_PowerOn@mode 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__size_of_FT61_SetLed1BlueState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_Board_SetLed 2F6 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_FT61_Board_GetTickMs 110 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext10 4C8 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext11 4FE 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext12 540 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext13 134 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext14 164 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext15 23E 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext16 6FC 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext17 406 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext18 38 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext19 126 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext20 226 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext21 2F6 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext22 386 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext23 6E6 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext24 6D0 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext25 3DA 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext26 6BA 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext27 3C4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext28 6A4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext29 21A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext30 3F0 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext31 4B2 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext32 832 0 CODE 0 text32 lashcurler_ft61fc6x.obj
+__ptext33 708 0 CODE 0 text33 lashcurler_ft61fc6x.obj
+__ptext34 770 0 CODE 0 text34 lashcurler_ft61fc6x.obj
+__ptext35 79E 0 CODE 0 text34 lashcurler_ft61fc6x.obj
+__ptext36 804 0 CODE 0 text36 lashcurler_ft61fc6x.obj
+__size_of_FT61_SetLed2BlueState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_Board_AdcInitial 770 0 CODE 0 text34 lashcurler_ft61fc6x.obj
+_FT61_Board_ConvertNtcToTempC 540 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_FT61_SetLed3GreenState 6FC 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+App_ShowHeatLevel@ledColor 3C 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__pmaintext 7C0 0 CODE 0 maintext lashcurler_ft61fc6x.obj
+App_ShowHeatLevel@ledIndex 3D 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+_App_UpdatePowerKey 56C 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_g_ntcTopRawAdc 79 0 COMMON 1 bssCOMMON lashcurler_ft61fc6x.obj
+FT61_Board_SetDualColorLed@blueEnabled 73 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__size_of_FT61_SetLed3BlueState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_App_RunStateMachine 176 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_App_SetAllHeatersOff 226 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Lcommon 0 0 ABS 0 common -
+__Lconfig 0 0 CONFIG 0 config -
+FT61_Board_SetLed@ledIndex 77 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_GetChargeState 69A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_SetBottomHeaterEnabled 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_ReadBottomTemperatureC 4E4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_FT61_Board_SetTopHeaterEnabled 3F0 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+stackhi 0 0 ABS 0 - C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+stacklo 0 0 ABS 0 - C:\Users\ADMINI~1\AppData\Local\Temp\set8.obj
+_FT61_Board_Timer0Initial 832 0 CODE 0 text32 lashcurler_ft61fc6x.obj
+__Lspace_0 0 0 ABS 0 - -
+__Lspace_1 0 0 ABS 0 - -
+__Lspace_2 0 0 ABS 0 - -
+__Lspace_3 0 0 ABS 0 - -
+__end_of_App_SetAllLedsOff 23E 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__pbssCOMMON 79 0 COMMON 1 bssCOMMON lashcurler_ft61fc6x.obj
+__HcstackBANK0 0 0 ABS 0 cstackBANK0 -
+__Lend_init 18 0 CODE 0 end_init -
+__LcstackCOMMON 0 0 ABS 0 cstackCOMMON -
+__end_of_FT61_Board_ReadTopTemperatureC 4FE 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+end_of_initialization 30 0 CODE 0 cinit lashcurler_ft61fc6x.obj
+_App_UpdateHeating$3046 3B 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+_App_UpdateHeating$3047 3D 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__Hintentry 18 0 CODE 0 intentry -
+__Lstrings 0 0 ABS 0 strings -
+App_RunStateMachine@modeSelect 4A 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__Hreset_vec 6 0 CODE 0 reset_vec -
+FT61_SetLed1GreenState@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+_App_UpdateHeating 430 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+FT61_Board_SetBottomHeaterEnabled@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__HbssBANK0 0 0 ABS 0 bssBANK0 -
+__size_of_FT61_Board_GetAdcData 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+?_FT61_Board_GetTickMs 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__ptext0 0 0 CODE 0 text0 lashcurler_ft61fc6x.obj
+__ptext1 88 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext2 110 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext3 176 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext4 69A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext5 690 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext6 56C 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext7 68A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext8 430 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__ptext9 4E4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_FT61_SetLed2GreenState 3DA 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__Lpowerup 0 0 CODE 0 powerup -
+__Leeprom_data 0 0 EEDATA 3 eeprom_data -
+__size_of_FT61_Board_GetChargeState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__Lreset_vec 0 0 CODE 0 reset_vec -
+__size_of_FT61_Board_SetDualColorLed 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__end_of_App_RunStateMachine 21A 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of__initialization 30 0 CODE 0 cinit lashcurler_ft61fc6x.obj
+FT61_SetLed3BlueState@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+App_ShowChargeState@nowMs 3B 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__Lfunctab 0 0 ENTRY 0 functab -
+__size_of_App_CycleHeatLevel 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__Lclrtext 0 0 ABS 0 clrtext -
+App_UpdateHeating@currentTopTempC 3F 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+_App_PowerOn 6FC 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__pcstackCOMMON 70 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_DelayMs 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_g_systemTickMs 20 0 BANK0 1 bssBANK0 lashcurler_ft61fc6x.obj
+_App_SetAllLedsOff 226 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_FT61_SetLed1GreenState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__Hend_init 1E 0 CODE 0 end_init -
+__size_of_App_ShowHeatLevel 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+LashCurlerApp_Task@nowMs 4F 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+FT61_Board_DelayMs@timeMs 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_ConvertNtcToTempC 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__end_of_main 804 0 CODE 0 maintext lashcurler_ft61fc6x.obj
+__end_of_LashCurlerApp_Init 88 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__end_of_LashCurlerApp_Task 110 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+FT61_SetLed2BlueState@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+_ADDLY 110 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PORTA 5 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PORTB 6 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PORTC 7 0 ABS 0 - lashcurler_ft61fc6x.obj
+_PORTD 8 0 ABS 0 - lashcurler_ft61fc6x.obj
+_TRISA 85 0 ABS 0 - lashcurler_ft61fc6x.obj
+_TRISB 86 0 ABS 0 - lashcurler_ft61fc6x.obj
+_TRISC 87 0 ABS 0 - lashcurler_ft61fc6x.obj
+_TRISD 88 0 ABS 0 - lashcurler_ft61fc6x.obj
+App_UpdatePowerKey@nowMs 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__Hram 0 0 ABS 0 ram -
+__Lram 0 0 ABS 0 ram -
+interrupt_function 8 0 CODE 0 intentry lashcurler_ft61fc6x.obj
+__end_of_FT61_Board_ConvertNtcToTempC 56C 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_FT61_Board_SetDualColorLed 386 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_Timer0Initial 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+App_ShowChargeState@chargeState 43 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__size_of_FT61_SetLed3GreenState 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__pintentry 8 0 CODE 0 intentry lashcurler_ft61fc6x.obj
+__size_of_ISR 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_PowerInitial 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_FT61_Board_ReadTopTemperatureC 4E4 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+FT61_Board_SetDualColorLed@ledIndex 74 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+App_RunStateMachine@chargeState 49 0 BANK0 1 cstackBANK0 lashcurler_ft61fc6x.obj
+__initialization 1E 0 CODE 0 cinit lashcurler_ft61fc6x.obj
+__pbssBANK0 20 0 BANK0 1 bssBANK0 lashcurler_ft61fc6x.obj
+_App_PowerOff 126 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+FT61_SetLed1BlueState@enabled 72 0 COMMON 1 cstackCOMMON lashcurler_ft61fc6x.obj
+__size_of_App_UpdatePowerKey 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+__size_of_FT61_Board_ReadPowerKeyPressed 0 0 ABS 0 - lashcurler_ft61fc6x.obj
+_LashCurlerApp_Init 38 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+_LashCurlerApp_Task 88 0 CODE 0 text18 lashcurler_ft61fc6x.obj
+# %SPLITSTAB Section
+# This section enumerates all the psect splits performed by the assembler.
+# The beginning of the section is indicated by %SPLITSTAB.
+# Each line is a record a particular split, where the parent psect is on
+# the left and the child on the right.  Note that a child psect is always
+# split form the top of the parent psect. All splits from a given parent
+# are listed in the order in which they occurred.
+%SPLITSTAB
+# %DABS Section
+# This section contains a table of all usuage of the assember
+# directive DABS in the program. Each line has the following format:
+#   <name> <space> <address> <size>
+# If the DABS was originally labelled then that shall be <name>,
+# otherwise name will be "-".  The <space> number is in decimal.
+# <address> and <size> are in byte units as unqaulified hexadecimal
+%DABS
+- 1 7E 2
+# %SEGMENTS Section
+# This sections enumerates the segments of the program.  Each segment
+# is described on a single line as follows:
+#    <name> <space> <link address> <file address> <size> <delta>
+# Addresses and size are in unqualified hexadecimal.  The link address
+# and size are in units of delta. The file address is in units of bytes.
+# All other numeric quantities are in decimal.
+%SEGMENTS
+cstackCOMMON 1 70 70 B 1
+intentry 0 4 8 428 2
+reset_vec 0 0 0 3 2
+bssBANK0 1 20 20 33 1

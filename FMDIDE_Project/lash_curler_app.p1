@@ -1,0 +1,909 @@
+Version 3.2   GCC8 Compiled Intermediate Code
+"33 lash_curler_app.c
+[c E56 0 1 .. ]
+[n E56 . APP_STATE_OFF APP_STATE_ON  ]
+[c E24 0 1 2 .. ]
+[n E24 . MODE_SELECT_NONE MODE_SELECT_GREEN MODE_SELECT_BLUE  ]
+[c E9 0 1 2 .. ]
+[n E9 . HEAT_LEVEL_1 HEAT_LEVEL_2 HEAT_LEVEL_3  ]
+"13
+[s S1 `uc 1 `uc 1 `ul 1 `uc 1 `uc 1 `uc 1 ]
+[n S1 . stablePressed debounceTicks pressStartMs longPressReported shortPressEvent longPressEvent ]
+"23
+[s S2 `E56 1 `E24 1 `E9 1 `ul 1 `ul 1 `uc 1 `S1 1 ]
+[n S2 . state mode level lastTaskMs marqueeLastMs marqueeIndex powerKey ]
+"58 ft61_board.h
+[v _FT61_Board_SetTopHeaterEnabled `(v ~T0 @X0 0 ef1`uc ]
+"61
+[v _FT61_Board_SetBottomHeaterEnabled `(v ~T0 @X0 0 ef1`uc ]
+"44 lash_curler_app.c
+[c E14 0 1 2 .. ]
+[n E14 . LED_COLOR_OFF LED_COLOR_GREEN LED_COLOR_BLUE  ]
+"64 ft61_board.h
+[v _FT61_Board_SetLed `(v ~T0 @X0 0 ef2`uc`E14 ]
+"85 lash_curler_app.c
+[c E19 0 1 2 .. ]
+[n E19 . CHARGE_STATE_IDLE CHARGE_STATE_ACTIVE CHARGE_STATE_FULL  ]
+"43 ft61_board.h
+[v _FT61_Board_ReadPowerKeyPressed `(uc ~T0 @X0 0 ef ]
+"52
+[v _FT61_Board_ReadTopTemperatureC `(uc ~T0 @X0 0 ef ]
+"55
+[v _FT61_Board_ReadBottomTemperatureC `(uc ~T0 @X0 0 ef ]
+"49
+[v _FT61_Board_GetChargeState `(E19 ~T0 @X0 0 ef ]
+"46
+[v _FT61_Board_ReadModeSelect `(E24 ~T0 @X0 0 ef ]
+"40
+[v _FT61_Board_GetTickMs `(ul ~T0 @X0 0 ef ]
+[; ;project_types.h: 5: typedef unsigned char uchar;
+[; ;project_types.h: 8: typedef unsigned int uint;
+[; ;project_types.h: 11: typedef unsigned long ulong;
+[; ;project_types.h: 14: typedef unsigned char bool_t;
+[; ;lash_curler_app.h: 6: void LashCurlerApp_Init(void);
+[; ;lash_curler_app.h: 7: void LashCurlerApp_Task(void);
+[; ;board_config.h: 185: typedef enum
+[; ;board_config.h: 186: {
+[; ;board_config.h: 187: HEAT_LEVEL_1 = 0,
+[; ;board_config.h: 188: HEAT_LEVEL_2,
+[; ;board_config.h: 189: HEAT_LEVEL_3
+[; ;board_config.h: 190: } HeatLevel_t;
+[; ;ft61_board.h: 6: typedef enum
+[; ;ft61_board.h: 7: {
+[; ;ft61_board.h: 8: LED_COLOR_OFF = 0,
+[; ;ft61_board.h: 9: LED_COLOR_GREEN,
+[; ;ft61_board.h: 10: LED_COLOR_BLUE
+[; ;ft61_board.h: 11: } LedColor_t;
+[; ;ft61_board.h: 13: typedef enum
+[; ;ft61_board.h: 14: {
+[; ;ft61_board.h: 15: CHARGE_STATE_IDLE = 0,
+[; ;ft61_board.h: 16: CHARGE_STATE_ACTIVE,
+[; ;ft61_board.h: 17: CHARGE_STATE_FULL
+[; ;ft61_board.h: 18: } ChargeState_t;
+[; ;ft61_board.h: 20: typedef enum
+[; ;ft61_board.h: 21: {
+[; ;ft61_board.h: 22: MODE_SELECT_NONE = 0,
+[; ;ft61_board.h: 23: MODE_SELECT_GREEN,
+[; ;ft61_board.h: 24: MODE_SELECT_BLUE
+[; ;ft61_board.h: 25: } ModeSelect_t;
+[; ;ft61_board.h: 28: void FT61_Board_DelayMs(uchar timeMs);
+[; ;ft61_board.h: 31: void FT61_Board_PowerInitial(void);
+[; ;ft61_board.h: 34: void FT61_Board_Timer0Initial(void);
+[; ;ft61_board.h: 37: void FT61_Board_AdcInitial(void);
+[; ;ft61_board.h: 40: ulong FT61_Board_GetTickMs(void);
+[; ;ft61_board.h: 43: uchar FT61_Board_ReadPowerKeyPressed(void);
+[; ;ft61_board.h: 46: ModeSelect_t FT61_Board_ReadModeSelect(void);
+[; ;ft61_board.h: 49: ChargeState_t FT61_Board_GetChargeState(void);
+[; ;ft61_board.h: 52: uchar FT61_Board_ReadTopTemperatureC(void);
+[; ;ft61_board.h: 55: uchar FT61_Board_ReadBottomTemperatureC(void);
+[; ;ft61_board.h: 58: void FT61_Board_SetTopHeaterEnabled(uchar enabled);
+[; ;ft61_board.h: 61: void FT61_Board_SetBottomHeaterEnabled(uchar enabled);
+[; ;ft61_board.h: 64: void FT61_Board_SetLed(uchar ledIndex, LedColor_t color);
+[; ;lash_curler_app.c: 6: typedef enum
+[; ;lash_curler_app.c: 7: {
+[; ;lash_curler_app.c: 8: APP_STATE_OFF = 0,
+[; ;lash_curler_app.c: 9: APP_STATE_ON
+[; ;lash_curler_app.c: 10: } AppState_t;
+[; ;lash_curler_app.c: 12: typedef struct
+[; ;lash_curler_app.c: 13: {
+[; ;lash_curler_app.c: 14: uchar stablePressed;
+[; ;lash_curler_app.c: 15: uchar debounceTicks;
+[; ;lash_curler_app.c: 16: ulong pressStartMs;
+[; ;lash_curler_app.c: 17: uchar longPressReported;
+[; ;lash_curler_app.c: 18: uchar shortPressEvent;
+[; ;lash_curler_app.c: 19: uchar longPressEvent;
+[; ;lash_curler_app.c: 20: } PowerKey_t;
+[; ;lash_curler_app.c: 22: typedef struct
+[; ;lash_curler_app.c: 23: {
+[; ;lash_curler_app.c: 24: AppState_t state;
+[; ;lash_curler_app.c: 25: ModeSelect_t mode;
+[; ;lash_curler_app.c: 26: HeatLevel_t level;
+[; ;lash_curler_app.c: 27: ulong lastTaskMs;
+[; ;lash_curler_app.c: 28: ulong marqueeLastMs;
+[; ;lash_curler_app.c: 29: uchar marqueeIndex;
+[; ;lash_curler_app.c: 30: PowerKey_t powerKey;
+[; ;lash_curler_app.c: 31: } LashCurlerContext_t;
+"33 lash_curler_app.c
+[v _g_lashCurlerApp `S2 ~T0 @X0 1 s ]
+[; ;lash_curler_app.c: 33: static LashCurlerContext_t g_lashCurlerApp;
+"36
+[v _App_SetAllHeatersOff `(v ~T0 @X0 1 sf ]
+"37
+{
+[; ;lash_curler_app.c: 36: static void App_SetAllHeatersOff(void)
+[; ;lash_curler_app.c: 37: {
+[e :U _App_SetAllHeatersOff ]
+[f ]
+[; ;lash_curler_app.c: 38: FT61_Board_SetTopHeaterEnabled(0U);
+"38
+[e ( _FT61_Board_SetTopHeaterEnabled (1 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 39: FT61_Board_SetBottomHeaterEnabled(0U);
+"39
+[e ( _FT61_Board_SetBottomHeaterEnabled (1 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 40: }
+"40
+[e :UE 3 ]
+}
+"43
+[v _App_GetModeColor `(E14 ~T0 @X0 1 sf1`E24 ]
+"44
+{
+[; ;lash_curler_app.c: 43: static LedColor_t App_GetModeColor(ModeSelect_t mode)
+[; ;lash_curler_app.c: 44: {
+[e :U _App_GetModeColor ]
+"43
+[v _mode `E24 ~T0 @X0 1 r1 ]
+"44
+[f ]
+[; ;lash_curler_app.c: 45: if (mode == MODE_SELECT_GREEN) {
+"45
+[e $ ! == -> _mode `i -> . `E24 1 `i 5  ]
+{
+[; ;lash_curler_app.c: 46: return LED_COLOR_GREEN;
+"46
+[e ) . `E14 1 ]
+[e $UE 4  ]
+"47
+}
+[e :U 5 ]
+[; ;lash_curler_app.c: 47: }
+[; ;lash_curler_app.c: 49: if (mode == MODE_SELECT_BLUE) {
+"49
+[e $ ! == -> _mode `i -> . `E24 2 `i 6  ]
+{
+[; ;lash_curler_app.c: 50: return LED_COLOR_BLUE;
+"50
+[e ) . `E14 2 ]
+[e $UE 4  ]
+"51
+}
+[e :U 6 ]
+[; ;lash_curler_app.c: 51: }
+[; ;lash_curler_app.c: 53: return LED_COLOR_OFF;
+"53
+[e ) . `E14 0 ]
+[e $UE 4  ]
+[; ;lash_curler_app.c: 54: }
+"54
+[e :UE 4 ]
+}
+"57
+[v _App_SetAllLedsOff `(v ~T0 @X0 1 sf ]
+"58
+{
+[; ;lash_curler_app.c: 57: static void App_SetAllLedsOff(void)
+[; ;lash_curler_app.c: 58: {
+[e :U _App_SetAllLedsOff ]
+[f ]
+"59
+[v _ledIndex `uc ~T0 @X0 1 a ]
+[; ;lash_curler_app.c: 59: uchar ledIndex;
+[; ;lash_curler_app.c: 61: for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+"61
+{
+[e = _ledIndex -> -> 0 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 8  ]
+[e $U 9  ]
+[e :U 8 ]
+{
+[; ;lash_curler_app.c: 62: FT61_Board_SetLed(ledIndex, LED_COLOR_OFF);
+"62
+[e ( _FT61_Board_SetLed (2 , _ledIndex . `E14 0 ]
+"63
+}
+"61
+[e ++ _ledIndex -> -> 1 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 8  ]
+[e :U 9 ]
+"63
+}
+[; ;lash_curler_app.c: 63: }
+[; ;lash_curler_app.c: 64: }
+"64
+[e :UE 7 ]
+}
+"67
+[v _App_ShowHeatLevel `(v ~T0 @X0 1 sf2`E24`E9 ]
+"68
+{
+[; ;lash_curler_app.c: 67: static void App_ShowHeatLevel(ModeSelect_t mode, HeatLevel_t level)
+[; ;lash_curler_app.c: 68: {
+[e :U _App_ShowHeatLevel ]
+"67
+[v _mode `E24 ~T0 @X0 1 r1 ]
+[v _level `E9 ~T0 @X0 1 r2 ]
+"68
+[f ]
+"69
+[v _ledIndex `uc ~T0 @X0 1 a ]
+"70
+[v _ledColor `E14 ~T0 @X0 1 a ]
+[; ;lash_curler_app.c: 69: uchar ledIndex;
+[; ;lash_curler_app.c: 70: LedColor_t ledColor;
+[; ;lash_curler_app.c: 72: ledColor = App_GetModeColor(mode);
+"72
+[e = _ledColor ( _App_GetModeColor (1 _mode ]
+[; ;lash_curler_app.c: 74: for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+"74
+{
+[e = _ledIndex -> -> 0 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 12  ]
+[e $U 13  ]
+[e :U 12 ]
+{
+[; ;lash_curler_app.c: 75: if (ledIndex <= (uchar)level) {
+"75
+[e $ ! <= -> _ledIndex `i -> -> _level `uc `i 15  ]
+{
+[; ;lash_curler_app.c: 76: FT61_Board_SetLed(ledIndex, ledColor);
+"76
+[e ( _FT61_Board_SetLed (2 , _ledIndex _ledColor ]
+"77
+}
+[; ;lash_curler_app.c: 77: } else {
+[e $U 16  ]
+[e :U 15 ]
+{
+[; ;lash_curler_app.c: 78: FT61_Board_SetLed(ledIndex, LED_COLOR_OFF);
+"78
+[e ( _FT61_Board_SetLed (2 , _ledIndex . `E14 0 ]
+"79
+}
+[e :U 16 ]
+"80
+}
+"74
+[e ++ _ledIndex -> -> 1 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 12  ]
+[e :U 13 ]
+"80
+}
+[; ;lash_curler_app.c: 79: }
+[; ;lash_curler_app.c: 80: }
+[; ;lash_curler_app.c: 81: }
+"81
+[e :UE 11 ]
+}
+"84
+[v _App_ShowChargeState `(v ~T0 @X0 1 sf2`E19`ul ]
+"85
+{
+[; ;lash_curler_app.c: 84: static void App_ShowChargeState(ChargeState_t chargeState, ulong nowMs)
+[; ;lash_curler_app.c: 85: {
+[e :U _App_ShowChargeState ]
+"84
+[v _chargeState `E19 ~T0 @X0 1 r1 ]
+[v _nowMs `ul ~T0 @X0 1 r2 ]
+"85
+[f ]
+"86
+[v _ledIndex `uc ~T0 @X0 1 a ]
+[; ;lash_curler_app.c: 86: uchar ledIndex;
+[; ;lash_curler_app.c: 88: if (chargeState == CHARGE_STATE_FULL) {
+"88
+[e $ ! == -> _chargeState `i -> . `E19 2 `i 18  ]
+{
+[; ;lash_curler_app.c: 89: for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+"89
+{
+[e = _ledIndex -> -> 0 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 19  ]
+[e $U 20  ]
+[e :U 19 ]
+{
+[; ;lash_curler_app.c: 90: FT61_Board_SetLed(ledIndex, LED_COLOR_BLUE);
+"90
+[e ( _FT61_Board_SetLed (2 , _ledIndex . `E14 2 ]
+"91
+}
+"89
+[e ++ _ledIndex -> -> 1 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 19  ]
+[e :U 20 ]
+"91
+}
+[; ;lash_curler_app.c: 91: }
+[; ;lash_curler_app.c: 92: return;
+"92
+[e $UE 17  ]
+"93
+}
+[e :U 18 ]
+[; ;lash_curler_app.c: 93: }
+[; ;lash_curler_app.c: 95: if (chargeState == CHARGE_STATE_ACTIVE) {
+"95
+[e $ ! == -> _chargeState `i -> . `E19 1 `i 22  ]
+{
+[; ;lash_curler_app.c: 96: if ((nowMs - g_lashCurlerApp.marqueeLastMs) >= 200UL) {
+"96
+[e $ ! >= - _nowMs . _g_lashCurlerApp 4 -> 200 `ul 23  ]
+{
+[; ;lash_curler_app.c: 97: g_lashCurlerApp.marqueeLastMs = nowMs;
+"97
+[e = . _g_lashCurlerApp 4 _nowMs ]
+[; ;lash_curler_app.c: 98: g_lashCurlerApp.marqueeIndex++;
+"98
+[e ++ . _g_lashCurlerApp 5 -> -> 1 `i `uc ]
+[; ;lash_curler_app.c: 99: if (g_lashCurlerApp.marqueeIndex >= 3U) {
+"99
+[e $ ! >= -> . _g_lashCurlerApp 5 `ui -> 3 `ui 24  ]
+{
+[; ;lash_curler_app.c: 100: g_lashCurlerApp.marqueeIndex = 0;
+"100
+[e = . _g_lashCurlerApp 5 -> -> 0 `i `uc ]
+"101
+}
+[e :U 24 ]
+"102
+}
+[e :U 23 ]
+[; ;lash_curler_app.c: 101: }
+[; ;lash_curler_app.c: 102: }
+[; ;lash_curler_app.c: 104: for (ledIndex = 0; ledIndex < 3U; ledIndex++) {
+"104
+{
+[e = _ledIndex -> -> 0 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 25  ]
+[e $U 26  ]
+[e :U 25 ]
+{
+[; ;lash_curler_app.c: 105: if (ledIndex == g_lashCurlerApp.marqueeIndex) {
+"105
+[e $ ! == -> _ledIndex `i -> . _g_lashCurlerApp 5 `i 28  ]
+{
+[; ;lash_curler_app.c: 106: FT61_Board_SetLed(ledIndex, LED_COLOR_BLUE);
+"106
+[e ( _FT61_Board_SetLed (2 , _ledIndex . `E14 2 ]
+"107
+}
+[; ;lash_curler_app.c: 107: } else {
+[e $U 29  ]
+[e :U 28 ]
+{
+[; ;lash_curler_app.c: 108: FT61_Board_SetLed(ledIndex, LED_COLOR_OFF);
+"108
+[e ( _FT61_Board_SetLed (2 , _ledIndex . `E14 0 ]
+"109
+}
+[e :U 29 ]
+"110
+}
+"104
+[e ++ _ledIndex -> -> 1 `i `uc ]
+[e $ < -> _ledIndex `ui -> 3 `ui 25  ]
+[e :U 26 ]
+"110
+}
+[; ;lash_curler_app.c: 109: }
+[; ;lash_curler_app.c: 110: }
+[; ;lash_curler_app.c: 111: return;
+"111
+[e $UE 17  ]
+"112
+}
+[e :U 22 ]
+[; ;lash_curler_app.c: 112: }
+[; ;lash_curler_app.c: 114: App_SetAllLedsOff();
+"114
+[e ( _App_SetAllLedsOff ..  ]
+[; ;lash_curler_app.c: 115: }
+"115
+[e :UE 17 ]
+}
+"118
+[v _App_UpdatePowerKey `(v ~T0 @X0 1 sf1`ul ]
+"119
+{
+[; ;lash_curler_app.c: 118: static void App_UpdatePowerKey(ulong nowMs)
+[; ;lash_curler_app.c: 119: {
+[e :U _App_UpdatePowerKey ]
+"118
+[v _nowMs `ul ~T0 @X0 1 r1 ]
+"119
+[f ]
+"120
+[v _rawPressed `uc ~T0 @X0 1 a ]
+"121
+[v _powerKey `*S1 ~T0 @X0 1 a ]
+[; ;lash_curler_app.c: 120: uchar rawPressed;
+[; ;lash_curler_app.c: 121: PowerKey_t *powerKey;
+[; ;lash_curler_app.c: 123: rawPressed = FT61_Board_ReadPowerKeyPressed();
+"123
+[e = _rawPressed ( _FT61_Board_ReadPowerKeyPressed ..  ]
+[; ;lash_curler_app.c: 124: powerKey = &g_lashCurlerApp.powerKey;
+"124
+[e = _powerKey &U . _g_lashCurlerApp 6 ]
+[; ;lash_curler_app.c: 125: powerKey->shortPressEvent = 0U;
+"125
+[e = . *U _powerKey 4 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 126: powerKey->longPressEvent = 0U;
+"126
+[e = . *U _powerKey 5 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 128: if (rawPressed != powerKey->stablePressed) {
+"128
+[e $ ! != -> _rawPressed `i -> . *U _powerKey 0 `i 31  ]
+{
+[; ;lash_curler_app.c: 129: powerKey->debounceTicks++;
+"129
+[e ++ . *U _powerKey 1 -> -> 1 `i `uc ]
+[; ;lash_curler_app.c: 130: if (powerKey->debounceTicks >= 3U) {
+"130
+[e $ ! >= -> . *U _powerKey 1 `ui -> 3 `ui 32  ]
+{
+[; ;lash_curler_app.c: 131: powerKey->stablePressed = rawPressed;
+"131
+[e = . *U _powerKey 0 _rawPressed ]
+[; ;lash_curler_app.c: 132: powerKey->debounceTicks = 0;
+"132
+[e = . *U _powerKey 1 -> -> 0 `i `uc ]
+[; ;lash_curler_app.c: 134: if (powerKey->stablePressed == 1U) {
+"134
+[e $ ! == -> . *U _powerKey 0 `ui -> 1 `ui 33  ]
+{
+[; ;lash_curler_app.c: 135: powerKey->pressStartMs = nowMs;
+"135
+[e = . *U _powerKey 2 _nowMs ]
+[; ;lash_curler_app.c: 136: powerKey->longPressReported = 0U;
+"136
+[e = . *U _powerKey 3 -> -> 0 `ui `uc ]
+"137
+}
+[; ;lash_curler_app.c: 137: } else if (powerKey->longPressReported == 0U) {
+[e $U 34  ]
+[e :U 33 ]
+[e $ ! == -> . *U _powerKey 3 `ui -> 0 `ui 35  ]
+{
+[; ;lash_curler_app.c: 138: powerKey->shortPressEvent = 1U;
+"138
+[e = . *U _powerKey 4 -> -> 1 `ui `uc ]
+"139
+}
+[e :U 35 ]
+"140
+[e :U 34 ]
+}
+[e :U 32 ]
+"141
+}
+[; ;lash_curler_app.c: 139: }
+[; ;lash_curler_app.c: 140: }
+[; ;lash_curler_app.c: 141: } else {
+[e $U 36  ]
+[e :U 31 ]
+{
+[; ;lash_curler_app.c: 142: powerKey->debounceTicks = 0;
+"142
+[e = . *U _powerKey 1 -> -> 0 `i `uc ]
+"143
+}
+[e :U 36 ]
+[; ;lash_curler_app.c: 143: }
+[; ;lash_curler_app.c: 145: if ((powerKey->stablePressed == 1U) &&
+[; ;lash_curler_app.c: 146: (powerKey->longPressReported == 0U) &&
+[; ;lash_curler_app.c: 147: ((nowMs - powerKey->pressStartMs) >= 1000UL)) {
+"147
+[e $ ! && && == -> . *U _powerKey 0 `ui -> 1 `ui == -> . *U _powerKey 3 `ui -> 0 `ui >= - _nowMs . *U _powerKey 2 -> 1000 `ul 37  ]
+{
+[; ;lash_curler_app.c: 148: powerKey->longPressReported = 1U;
+"148
+[e = . *U _powerKey 3 -> -> 1 `ui `uc ]
+[; ;lash_curler_app.c: 149: powerKey->longPressEvent = 1U;
+"149
+[e = . *U _powerKey 5 -> -> 1 `ui `uc ]
+"150
+}
+[e :U 37 ]
+[; ;lash_curler_app.c: 150: }
+[; ;lash_curler_app.c: 151: }
+"151
+[e :UE 30 ]
+}
+"154
+[v _App_PowerOn `(v ~T0 @X0 1 sf1`E24 ]
+"155
+{
+[; ;lash_curler_app.c: 154: static void App_PowerOn(ModeSelect_t mode)
+[; ;lash_curler_app.c: 155: {
+[e :U _App_PowerOn ]
+"154
+[v _mode `E24 ~T0 @X0 1 r1 ]
+"155
+[f ]
+[; ;lash_curler_app.c: 156: g_lashCurlerApp.state = APP_STATE_ON;
+"156
+[e = . _g_lashCurlerApp 0 . `E56 1 ]
+[; ;lash_curler_app.c: 157: g_lashCurlerApp.mode = mode;
+"157
+[e = . _g_lashCurlerApp 1 _mode ]
+[; ;lash_curler_app.c: 158: g_lashCurlerApp.level = HEAT_LEVEL_1;
+"158
+[e = . _g_lashCurlerApp 2 . `E9 0 ]
+[; ;lash_curler_app.c: 159: }
+"159
+[e :UE 38 ]
+}
+"162
+[v _App_PowerOff `(v ~T0 @X0 1 sf ]
+"163
+{
+[; ;lash_curler_app.c: 162: static void App_PowerOff(void)
+[; ;lash_curler_app.c: 163: {
+[e :U _App_PowerOff ]
+[f ]
+[; ;lash_curler_app.c: 164: g_lashCurlerApp.state = APP_STATE_OFF;
+"164
+[e = . _g_lashCurlerApp 0 . `E56 0 ]
+[; ;lash_curler_app.c: 165: g_lashCurlerApp.mode = MODE_SELECT_NONE;
+"165
+[e = . _g_lashCurlerApp 1 . `E24 0 ]
+[; ;lash_curler_app.c: 166: g_lashCurlerApp.level = HEAT_LEVEL_1;
+"166
+[e = . _g_lashCurlerApp 2 . `E9 0 ]
+[; ;lash_curler_app.c: 167: App_SetAllHeatersOff();
+"167
+[e ( _App_SetAllHeatersOff ..  ]
+[; ;lash_curler_app.c: 168: App_SetAllLedsOff();
+"168
+[e ( _App_SetAllLedsOff ..  ]
+[; ;lash_curler_app.c: 169: }
+"169
+[e :UE 39 ]
+}
+"172
+[v _App_CycleHeatLevel `(v ~T0 @X0 1 sf ]
+"173
+{
+[; ;lash_curler_app.c: 172: static void App_CycleHeatLevel(void)
+[; ;lash_curler_app.c: 173: {
+[e :U _App_CycleHeatLevel ]
+[f ]
+[; ;lash_curler_app.c: 174: switch (g_lashCurlerApp.level) {
+"174
+[e $U 42  ]
+{
+[; ;lash_curler_app.c: 175: case HEAT_LEVEL_1:
+"175
+[e :U 43 ]
+[; ;lash_curler_app.c: 176: g_lashCurlerApp.level = HEAT_LEVEL_2;
+"176
+[e = . _g_lashCurlerApp 2 . `E9 1 ]
+[; ;lash_curler_app.c: 177: break;
+"177
+[e $U 41  ]
+[; ;lash_curler_app.c: 179: case HEAT_LEVEL_2:
+"179
+[e :U 44 ]
+[; ;lash_curler_app.c: 180: g_lashCurlerApp.level = HEAT_LEVEL_3;
+"180
+[e = . _g_lashCurlerApp 2 . `E9 2 ]
+[; ;lash_curler_app.c: 181: break;
+"181
+[e $U 41  ]
+[; ;lash_curler_app.c: 183: case HEAT_LEVEL_3:
+"183
+[e :U 45 ]
+[; ;lash_curler_app.c: 184: default:
+"184
+[e :U 46 ]
+[; ;lash_curler_app.c: 185: g_lashCurlerApp.level = HEAT_LEVEL_1;
+"185
+[e = . _g_lashCurlerApp 2 . `E9 0 ]
+[; ;lash_curler_app.c: 186: break;
+"186
+[e $U 41  ]
+"187
+}
+[; ;lash_curler_app.c: 187: }
+[e $U 41  ]
+"174
+[e :U 42 ]
+[e [\ . _g_lashCurlerApp 2 , $ . `E9 0 43
+ , $ . `E9 1 44
+ , $ . `E9 2 45
+ 46 ]
+"187
+[e :U 41 ]
+[; ;lash_curler_app.c: 188: }
+"188
+[e :UE 40 ]
+}
+"191
+[v _App_UpdateHeating `(v ~T0 @X0 1 sf ]
+"192
+{
+[; ;lash_curler_app.c: 191: static void App_UpdateHeating(void)
+[; ;lash_curler_app.c: 192: {
+[e :U _App_UpdateHeating ]
+[f ]
+"193
+[v _currentTopTempC `uc ~T0 @X0 1 a ]
+"194
+[v _currentBottomTempC `uc ~T0 @X0 1 a ]
+"195
+[v _targetTempC `uc ~T0 @X0 1 a ]
+[; ;lash_curler_app.c: 193: uchar currentTopTempC;
+[; ;lash_curler_app.c: 194: uchar currentBottomTempC;
+[; ;lash_curler_app.c: 195: uchar targetTempC;
+[; ;lash_curler_app.c: 197: currentTopTempC = FT61_Board_ReadTopTemperatureC();
+"197
+[e = _currentTopTempC ( _FT61_Board_ReadTopTemperatureC ..  ]
+[; ;lash_curler_app.c: 198: currentBottomTempC = FT61_Board_ReadBottomTemperatureC();
+"198
+[e = _currentBottomTempC ( _FT61_Board_ReadBottomTemperatureC ..  ]
+[; ;lash_curler_app.c: 199: targetTempC = (((g_lashCurlerApp.level) == HEAT_LEVEL_3) ? 75U : (((g_lashCurlerApp.level) == HEAT_LEVEL_2) ? 65U : 55U));
+"199
+[e = _targetTempC -> ? == -> . _g_lashCurlerApp 2 `i -> . `E9 2 `i : -> 75 `ui ? == -> . _g_lashCurlerApp 2 `i -> . `E9 1 `i : -> 65 `ui -> 55 `ui `uc ]
+[; ;lash_curler_app.c: 201: if (currentTopTempC >= (uchar)(targetTempC + 2U)) {
+"201
+[e $ ! >= -> _currentTopTempC `i -> -> + -> _targetTempC `ui -> 2 `ui `uc `i 48  ]
+{
+[; ;lash_curler_app.c: 202: FT61_Board_SetTopHeaterEnabled(0U);
+"202
+[e ( _FT61_Board_SetTopHeaterEnabled (1 -> -> 0 `ui `uc ]
+"203
+}
+[; ;lash_curler_app.c: 203: } else if (currentTopTempC <= (uchar)(targetTempC - 2U)) {
+[e $U 49  ]
+[e :U 48 ]
+[e $ ! <= -> _currentTopTempC `i -> -> - -> _targetTempC `ui -> 2 `ui `uc `i 50  ]
+{
+[; ;lash_curler_app.c: 204: FT61_Board_SetTopHeaterEnabled(1U);
+"204
+[e ( _FT61_Board_SetTopHeaterEnabled (1 -> -> 1 `ui `uc ]
+"205
+}
+[e :U 50 ]
+"207
+[e :U 49 ]
+[; ;lash_curler_app.c: 205: }
+[; ;lash_curler_app.c: 207: if (currentBottomTempC >= (uchar)(targetTempC + 2U)) {
+[e $ ! >= -> _currentBottomTempC `i -> -> + -> _targetTempC `ui -> 2 `ui `uc `i 51  ]
+{
+[; ;lash_curler_app.c: 208: FT61_Board_SetBottomHeaterEnabled(0U);
+"208
+[e ( _FT61_Board_SetBottomHeaterEnabled (1 -> -> 0 `ui `uc ]
+"209
+}
+[; ;lash_curler_app.c: 209: } else if (currentBottomTempC <= (uchar)(targetTempC - 2U)) {
+[e $U 52  ]
+[e :U 51 ]
+[e $ ! <= -> _currentBottomTempC `i -> -> - -> _targetTempC `ui -> 2 `ui `uc `i 53  ]
+{
+[; ;lash_curler_app.c: 210: FT61_Board_SetBottomHeaterEnabled(1U);
+"210
+[e ( _FT61_Board_SetBottomHeaterEnabled (1 -> -> 1 `ui `uc ]
+"211
+}
+[e :U 53 ]
+"212
+[e :U 52 ]
+[; ;lash_curler_app.c: 211: }
+[; ;lash_curler_app.c: 212: }
+[e :UE 47 ]
+}
+"215
+[v _App_RunStateMachine `(v ~T0 @X0 1 sf1`ul ]
+"216
+{
+[; ;lash_curler_app.c: 215: static void App_RunStateMachine(ulong nowMs)
+[; ;lash_curler_app.c: 216: {
+[e :U _App_RunStateMachine ]
+"215
+[v _nowMs `ul ~T0 @X0 1 r1 ]
+"216
+[f ]
+"217
+[v _chargeState `E19 ~T0 @X0 1 a ]
+"218
+[v _modeSelect `E24 ~T0 @X0 1 a ]
+[; ;lash_curler_app.c: 217: ChargeState_t chargeState;
+[; ;lash_curler_app.c: 218: ModeSelect_t modeSelect;
+[; ;lash_curler_app.c: 220: chargeState = FT61_Board_GetChargeState();
+"220
+[e = _chargeState ( _FT61_Board_GetChargeState ..  ]
+[; ;lash_curler_app.c: 221: modeSelect = FT61_Board_ReadModeSelect();
+"221
+[e = _modeSelect ( _FT61_Board_ReadModeSelect ..  ]
+[; ;lash_curler_app.c: 222: App_UpdatePowerKey(nowMs);
+"222
+[e ( _App_UpdatePowerKey (1 _nowMs ]
+[; ;lash_curler_app.c: 224: if (chargeState != CHARGE_STATE_IDLE) {
+"224
+[e $ ! != -> _chargeState `i -> . `E19 0 `i 55  ]
+{
+[; ;lash_curler_app.c: 225: App_SetAllHeatersOff();
+"225
+[e ( _App_SetAllHeatersOff ..  ]
+[; ;lash_curler_app.c: 226: g_lashCurlerApp.state = APP_STATE_OFF;
+"226
+[e = . _g_lashCurlerApp 0 . `E56 0 ]
+[; ;lash_curler_app.c: 227: g_lashCurlerApp.mode = MODE_SELECT_NONE;
+"227
+[e = . _g_lashCurlerApp 1 . `E24 0 ]
+[; ;lash_curler_app.c: 228: g_lashCurlerApp.level = HEAT_LEVEL_1;
+"228
+[e = . _g_lashCurlerApp 2 . `E9 0 ]
+[; ;lash_curler_app.c: 229: App_ShowChargeState(chargeState, nowMs);
+"229
+[e ( _App_ShowChargeState (2 , _chargeState _nowMs ]
+[; ;lash_curler_app.c: 230: return;
+"230
+[e $UE 54  ]
+"231
+}
+[e :U 55 ]
+[; ;lash_curler_app.c: 231: }
+[; ;lash_curler_app.c: 233: if (g_lashCurlerApp.state == APP_STATE_OFF) {
+"233
+[e $ ! == -> . _g_lashCurlerApp 0 `i -> . `E56 0 `i 56  ]
+{
+[; ;lash_curler_app.c: 234: App_SetAllHeatersOff();
+"234
+[e ( _App_SetAllHeatersOff ..  ]
+[; ;lash_curler_app.c: 235: App_SetAllLedsOff();
+"235
+[e ( _App_SetAllLedsOff ..  ]
+[; ;lash_curler_app.c: 237: if (g_lashCurlerApp.powerKey.longPressEvent == 1U) {
+"237
+[e $ ! == -> . . _g_lashCurlerApp 6 5 `ui -> 1 `ui 57  ]
+{
+[; ;lash_curler_app.c: 238: if ((modeSelect == MODE_SELECT_GREEN) || (modeSelect == MODE_SELECT_BLUE)) {
+"238
+[e $ ! || == -> _modeSelect `i -> . `E24 1 `i == -> _modeSelect `i -> . `E24 2 `i 58  ]
+{
+[; ;lash_curler_app.c: 239: App_PowerOn(modeSelect);
+"239
+[e ( _App_PowerOn (1 _modeSelect ]
+"240
+}
+[e :U 58 ]
+"241
+}
+[e :U 57 ]
+[; ;lash_curler_app.c: 240: }
+[; ;lash_curler_app.c: 241: }
+[; ;lash_curler_app.c: 242: return;
+"242
+[e $UE 54  ]
+"243
+}
+[e :U 56 ]
+[; ;lash_curler_app.c: 243: }
+[; ;lash_curler_app.c: 245: if (g_lashCurlerApp.powerKey.longPressEvent == 1U) {
+"245
+[e $ ! == -> . . _g_lashCurlerApp 6 5 `ui -> 1 `ui 59  ]
+{
+[; ;lash_curler_app.c: 246: App_PowerOff();
+"246
+[e ( _App_PowerOff ..  ]
+[; ;lash_curler_app.c: 247: return;
+"247
+[e $UE 54  ]
+"248
+}
+[e :U 59 ]
+[; ;lash_curler_app.c: 248: }
+[; ;lash_curler_app.c: 250: if (g_lashCurlerApp.powerKey.shortPressEvent == 1U) {
+"250
+[e $ ! == -> . . _g_lashCurlerApp 6 4 `ui -> 1 `ui 60  ]
+{
+[; ;lash_curler_app.c: 251: App_CycleHeatLevel();
+"251
+[e ( _App_CycleHeatLevel ..  ]
+"252
+}
+[e :U 60 ]
+[; ;lash_curler_app.c: 252: }
+[; ;lash_curler_app.c: 254: if ((modeSelect != MODE_SELECT_GREEN) && (modeSelect != MODE_SELECT_BLUE)) {
+"254
+[e $ ! && != -> _modeSelect `i -> . `E24 1 `i != -> _modeSelect `i -> . `E24 2 `i 61  ]
+{
+[; ;lash_curler_app.c: 255: App_PowerOff();
+"255
+[e ( _App_PowerOff ..  ]
+[; ;lash_curler_app.c: 256: return;
+"256
+[e $UE 54  ]
+"257
+}
+[e :U 61 ]
+[; ;lash_curler_app.c: 257: }
+[; ;lash_curler_app.c: 259: g_lashCurlerApp.mode = modeSelect;
+"259
+[e = . _g_lashCurlerApp 1 _modeSelect ]
+[; ;lash_curler_app.c: 260: App_UpdateHeating();
+"260
+[e ( _App_UpdateHeating ..  ]
+[; ;lash_curler_app.c: 261: App_ShowHeatLevel(g_lashCurlerApp.mode, g_lashCurlerApp.level);
+"261
+[e ( _App_ShowHeatLevel (2 , . _g_lashCurlerApp 1 . _g_lashCurlerApp 2 ]
+[; ;lash_curler_app.c: 262: }
+"262
+[e :UE 54 ]
+}
+"265
+[v _LashCurlerApp_Init `(v ~T0 @X0 1 ef ]
+"266
+{
+[; ;lash_curler_app.c: 265: void LashCurlerApp_Init(void)
+[; ;lash_curler_app.c: 266: {
+[e :U _LashCurlerApp_Init ]
+[f ]
+[; ;lash_curler_app.c: 267: g_lashCurlerApp.state = APP_STATE_OFF;
+"267
+[e = . _g_lashCurlerApp 0 . `E56 0 ]
+[; ;lash_curler_app.c: 268: g_lashCurlerApp.mode = MODE_SELECT_NONE;
+"268
+[e = . _g_lashCurlerApp 1 . `E24 0 ]
+[; ;lash_curler_app.c: 269: g_lashCurlerApp.level = HEAT_LEVEL_1;
+"269
+[e = . _g_lashCurlerApp 2 . `E9 0 ]
+[; ;lash_curler_app.c: 270: g_lashCurlerApp.lastTaskMs = 0;
+"270
+[e = . _g_lashCurlerApp 3 -> -> -> 0 `i `l `ul ]
+[; ;lash_curler_app.c: 271: g_lashCurlerApp.marqueeLastMs = 0;
+"271
+[e = . _g_lashCurlerApp 4 -> -> -> 0 `i `l `ul ]
+[; ;lash_curler_app.c: 272: g_lashCurlerApp.marqueeIndex = 0;
+"272
+[e = . _g_lashCurlerApp 5 -> -> 0 `i `uc ]
+[; ;lash_curler_app.c: 273: g_lashCurlerApp.powerKey.stablePressed = 0U;
+"273
+[e = . . _g_lashCurlerApp 6 0 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 274: g_lashCurlerApp.powerKey.debounceTicks = 0;
+"274
+[e = . . _g_lashCurlerApp 6 1 -> -> 0 `i `uc ]
+[; ;lash_curler_app.c: 275: g_lashCurlerApp.powerKey.pressStartMs = 0;
+"275
+[e = . . _g_lashCurlerApp 6 2 -> -> -> 0 `i `l `ul ]
+[; ;lash_curler_app.c: 276: g_lashCurlerApp.powerKey.longPressReported = 0U;
+"276
+[e = . . _g_lashCurlerApp 6 3 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 277: g_lashCurlerApp.powerKey.shortPressEvent = 0U;
+"277
+[e = . . _g_lashCurlerApp 6 4 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 278: g_lashCurlerApp.powerKey.longPressEvent = 0U;
+"278
+[e = . . _g_lashCurlerApp 6 5 -> -> 0 `ui `uc ]
+[; ;lash_curler_app.c: 279: App_PowerOff();
+"279
+[e ( _App_PowerOff ..  ]
+[; ;lash_curler_app.c: 280: }
+"280
+[e :UE 62 ]
+}
+"283
+[v _LashCurlerApp_Task `(v ~T0 @X0 1 ef ]
+"284
+{
+[; ;lash_curler_app.c: 283: void LashCurlerApp_Task(void)
+[; ;lash_curler_app.c: 284: {
+[e :U _LashCurlerApp_Task ]
+[f ]
+"285
+[v _nowMs `ul ~T0 @X0 1 a ]
+[; ;lash_curler_app.c: 285: ulong nowMs;
+[; ;lash_curler_app.c: 287: nowMs = FT61_Board_GetTickMs();
+"287
+[e = _nowMs ( _FT61_Board_GetTickMs ..  ]
+[; ;lash_curler_app.c: 288: if ((nowMs - g_lashCurlerApp.lastTaskMs) < 10UL) {
+"288
+[e $ ! < - _nowMs . _g_lashCurlerApp 3 -> 10 `ul 64  ]
+{
+[; ;lash_curler_app.c: 289: return;
+"289
+[e $UE 63  ]
+"290
+}
+[e :U 64 ]
+[; ;lash_curler_app.c: 290: }
+[; ;lash_curler_app.c: 292: g_lashCurlerApp.lastTaskMs = nowMs;
+"292
+[e = . _g_lashCurlerApp 3 _nowMs ]
+[; ;lash_curler_app.c: 293: App_RunStateMachine(nowMs);
+"293
+[e ( _App_RunStateMachine (1 _nowMs ]
+[; ;lash_curler_app.c: 294: }
+"294
+[e :UE 63 ]
+}

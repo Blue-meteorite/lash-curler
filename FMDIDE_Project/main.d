@@ -1,0 +1,1 @@
+ main.d  main.p1:  main.c ft61_board.h project_types.h lash_curler_app.h

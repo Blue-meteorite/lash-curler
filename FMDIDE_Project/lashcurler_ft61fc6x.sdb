@@ -1,0 +1,536 @@
+[p PRO_MODE GLOBOPT AUTOSTATIC RSC14 PICREGULAR PICMID SPACEOPT ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip FT61FC6X ]
+[d frameptr 6 ]
+"33 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[e E56 . `uc
+APP_STATE_OFF 0
+APP_STATE_ON 1
+]
+[e E24 . `uc
+MODE_SELECT_NONE 0
+MODE_SELECT_GREEN 1
+MODE_SELECT_BLUE 2
+]
+[e E9 . `uc
+HEAT_LEVEL_1 0
+HEAT_LEVEL_2 1
+HEAT_LEVEL_3 2
+]
+"44
+[e E14 . `uc
+LED_COLOR_OFF 0
+LED_COLOR_GREEN 1
+LED_COLOR_BLUE 2
+]
+"85
+[e E19 . `uc
+CHARGE_STATE_IDLE 0
+CHARGE_STATE_ACTIVE 1
+CHARGE_STATE_FULL 2
+]
+"204 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[e E15 . `uc
+MODE_SELECT_NONE 0
+MODE_SELECT_GREEN 1
+MODE_SELECT_BLUE 2
+]
+"217
+[e E10 . `uc
+CHARGE_STATE_IDLE 0
+CHARGE_STATE_ACTIVE 1
+CHARGE_STATE_FULL 2
+]
+"252
+[e E5 . `uc
+LED_COLOR_OFF 0
+LED_COLOR_GREEN 1
+LED_COLOR_BLUE 2
+]
+"15
+[v _FT61_SetLed1GreenState FT61_SetLed1GreenState `(v  1 s 1 FT61_SetLed1GreenState ]
+"20
+[v _FT61_SetLed1BlueState FT61_SetLed1BlueState `(v  1 s 1 FT61_SetLed1BlueState ]
+"25
+[v _FT61_SetLed2GreenState FT61_SetLed2GreenState `(v  1 s 1 FT61_SetLed2GreenState ]
+"30
+[v _FT61_SetLed2BlueState FT61_SetLed2BlueState `(v  1 s 1 FT61_SetLed2BlueState ]
+"35
+[v _FT61_SetLed3GreenState FT61_SetLed3GreenState `(v  1 s 1 FT61_SetLed3GreenState ]
+"40
+[v _FT61_SetLed3BlueState FT61_SetLed3BlueState `(v  1 s 1 FT61_SetLed3BlueState ]
+"45
+[v _FT61_Board_SetDualColorLed FT61_Board_SetDualColorLed `(v  1 s 1 FT61_Board_SetDualColorLed ]
+"66
+[v _FT61_Board_GetAdcData FT61_Board_GetAdcData `(ui  1 s 2 FT61_Board_GetAdcData ]
+"82
+[v _FT61_Board_ConvertNtcToTempC FT61_Board_ConvertNtcToTempC `(uc  1 s 1 FT61_Board_ConvertNtcToTempC ]
+"103
+[v _ISR ISR `II(v  1 e 1 0 ]
+"112
+[v _FT61_Board_DelayMs FT61_Board_DelayMs `(v  1 e 1 0 ]
+"126
+[v _FT61_Board_PowerInitial FT61_Board_PowerInitial `(v  1 e 1 0 ]
+"158
+[v _FT61_Board_Timer0Initial FT61_Board_Timer0Initial `(v  1 e 1 0 ]
+"167
+[v _FT61_Board_AdcInitial FT61_Board_AdcInitial `(v  1 e 1 0 ]
+"189
+[v _FT61_Board_GetTickMs FT61_Board_GetTickMs `(ul  1 e 4 0 ]
+"194
+[v _FT61_Board_ReadPowerKeyPressed FT61_Board_ReadPowerKeyPressed `(uc  1 e 1 0 ]
+"203
+[v _FT61_Board_ReadModeSelect FT61_Board_ReadModeSelect `(E24  1 e 1 0 ]
+"216
+[v _FT61_Board_GetChargeState FT61_Board_GetChargeState `(E19  1 e 1 0 ]
+"229
+[v _FT61_Board_ReadTopTemperatureC FT61_Board_ReadTopTemperatureC `(uc  1 e 1 0 ]
+"235
+[v _FT61_Board_ReadBottomTemperatureC FT61_Board_ReadBottomTemperatureC `(uc  1 e 1 0 ]
+"241
+[v _FT61_Board_SetTopHeaterEnabled FT61_Board_SetTopHeaterEnabled `(v  1 e 1 0 ]
+"246
+[v _FT61_Board_SetBottomHeaterEnabled FT61_Board_SetBottomHeaterEnabled `(v  1 e 1 0 ]
+"251
+[v _FT61_Board_SetLed FT61_Board_SetLed `(v  1 e 1 0 ]
+"62 L:\FMDIDE\Compiler\data\sources\common\float.c
+[v ___ftpack __ftpack `(f  1 e 3 0 ]
+"86 L:\FMDIDE\Compiler\data\sources\common\ftadd.c
+[v ___ftadd __ftadd `(f  1 e 3 0 ]
+"36 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[v _App_SetAllHeatersOff App_SetAllHeatersOff `(v  1 s 1 App_SetAllHeatersOff ]
+"43
+[v _App_GetModeColor App_GetModeColor `(E14  1 s 1 App_GetModeColor ]
+"57
+[v _App_SetAllLedsOff App_SetAllLedsOff `(v  1 s 1 App_SetAllLedsOff ]
+"67
+[v _App_ShowHeatLevel App_ShowHeatLevel `(v  1 s 1 App_ShowHeatLevel ]
+"84
+[v _App_ShowChargeState App_ShowChargeState `(v  1 s 1 App_ShowChargeState ]
+"118
+[v _App_UpdatePowerKey App_UpdatePowerKey `(v  1 s 1 App_UpdatePowerKey ]
+"154
+[v _App_PowerOn App_PowerOn `(v  1 s 1 App_PowerOn ]
+"162
+[v _App_PowerOff App_PowerOff `(v  1 s 1 App_PowerOff ]
+"172
+[v _App_CycleHeatLevel App_CycleHeatLevel `(v  1 s 1 App_CycleHeatLevel ]
+"191
+[v _App_UpdateHeating App_UpdateHeating `(v  1 s 1 App_UpdateHeating ]
+"215
+[v _App_RunStateMachine App_RunStateMachine `(v  1 s 1 App_RunStateMachine ]
+"265
+[v _LashCurlerApp_Init LashCurlerApp_Init `(v  1 e 1 0 ]
+"283
+[v _LashCurlerApp_Task LashCurlerApp_Task `(v  1 e 1 0 ]
+"5 E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+[v _main main `(v  1 e 1 0 ]
+"7 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[v _g_systemTickMs g_systemTickMs `VEul  1 s 4 g_systemTickMs ]
+"10
+[v _g_ntcTopRawAdc g_ntcTopRawAdc `VEui  1 s 2 g_ntcTopRawAdc ]
+"13
+[v _g_ntcBottomRawAdc g_ntcBottomRawAdc `VEui  1 s 2 g_ntcBottomRawAdc ]
+"11 L:\FMDIDE\Compiler\data\include\FT61FC6X.h
+[v _TMR0 TMR0 `VEuc  1 e 1 @1 ]
+"67
+[v _PORTA PORTA `VEuc  1 e 1 @5 ]
+"79
+[v _PA1 PA1 `VEb  1 e 0 @41 ]
+"80
+[v _PA2 PA2 `VEb  1 e 0 @42 ]
+"81
+[v _PA3 PA3 `VEb  1 e 0 @43 ]
+"119
+[v _PORTB PORTB `VEuc  1 e 1 @6 ]
+"132
+[v _PB2 PB2 `VEb  1 e 0 @50 ]
+"133
+[v _PB3 PB3 `VEb  1 e 0 @51 ]
+"134
+[v _PB4 PB4 `VEb  1 e 0 @52 ]
+"136
+[v _PB6 PB6 `VEb  1 e 0 @54 ]
+"137
+[v _PB7 PB7 `VEb  1 e 0 @55 ]
+"170
+[v _PORTC PORTC `VEuc  1 e 1 @7 ]
+"181
+[v _PC0 PC0 `VEb  1 e 0 @56 ]
+"182
+[v _PC1 PC1 `VEb  1 e 0 @57 ]
+"183
+[v _PC2 PC2 `VEb  1 e 0 @58 ]
+"184
+[v _PC3 PC3 `VEb  1 e 0 @59 ]
+"188
+[v _PC7 PC7 `VEb  1 e 0 @63 ]
+"221
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"279
+[v _INTCON INTCON `VEuc  1 e 1 @11 ]
+"283
+[v _T0IF T0IF `VEb  1 e 0 @90 ]
+"286
+[v _T0IE T0IE `VEb  1 e 0 @93 ]
+"288
+[v _GIE GIE `VEb  1 e 0 @95 ]
+"587
+[v _OPTION OPTION `VEuc  1 e 1 @129 ]
+"616
+[v _TRISA TRISA `VEuc  1 e 1 @133 ]
+"645
+[v _TRISB TRISB `VEuc  1 e 1 @134 ]
+"674
+[v _TRISC TRISC `VEuc  1 e 1 @135 ]
+"703
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"820
+[v _OSCCON OSCCON `VEuc  1 e 1 @143 ]
+"1098
+[v _AUXPGE AUXPGE `VEb  1 e 0 @2057 ]
+"1116
+[v _T0CON0 T0CON0 `VEuc  1 e 1 @261 ]
+"1228
+[v _LEBCON LEBCON `VEuc  1 e 1 @270 ]
+"1246
+[v _ADCMPH ADCMPH `VEuc  1 e 1 @271 ]
+"1250
+[v _ADDLY ADDLY `VEuc  1 e 1 @272 ]
+"1254
+[v _ADRESL ADRESL `VEuc  1 e 1 @273 ]
+"1259
+[v _ADRESH ADRESH `VEuc  1 e 1 @274 ]
+"1263
+[v _ADCON0 ADCON0 `VEuc  1 e 1 @275 ]
+"1265
+[v _ADON ADON `VEb  1 e 0 @2200 ]
+"1266
+[v _GO_DONE GO_DONE `VEb  1 e 0 @2201 ]
+"1293
+[v _ADCON1 ADCON1 `VEuc  1 e 1 @276 ]
+"1322
+[v _ADCON2 ADCON2 `VEuc  1 e 1 @277 ]
+"1354
+[v _ADCON3 ADCON3 `VEuc  1 e 1 @278 ]
+"1393
+[v _ANSEL0 ANSEL0 `VEuc  1 e 1 @286 ]
+"1397
+[v _ANSEL1 ANSEL1 `VEuc  1 e 1 @287 ]
+"2370
+[v _ANSEL2 ANSEL2 `VEuc  1 e 1 @140 ]
+"2374
+[v _ANSEL3 ANSEL3 `VEuc  1 e 1 @141 ]
+"2398
+[v _WPDA WPDA `VEuc  1 e 1 @144 ]
+"2427
+[v _WPDB WPDB `VEuc  1 e 1 @145 ]
+"2457
+[v _WPDC WPDC `VEuc  1 e 1 @146 ]
+"2487
+[v _WPDD WPDD `VEuc  1 e 1 @147 ]
+"2512
+[v _WPUA WPUA `VEuc  1 e 1 @148 ]
+"2541
+[v _WPUB WPUB `VEuc  1 e 1 @149 ]
+"2571
+[v _WPUC WPUC `VEuc  1 e 1 @150 ]
+"2601
+[v _WPUD WPUD `VEuc  1 e 1 @151 ]
+[s S2934 . 9 `uc 1 stablePressed 1 0 `uc 1 debounceTicks 1 1 `ul 1 pressStartMs 4 2 `uc 1 longPressReported 1 6 `uc 1 shortPressEvent 1 7 `uc 1 longPressEvent 1 8 ]
+"33 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[s S2941 . 21 `E56 1 state 1 0 `E24 1 mode 1 1 `E9 1 level 1 2 `ul 1 lastTaskMs 4 3 `ul 1 marqueeLastMs 4 7 `uc 1 marqueeIndex 1 11 `S2934 1 powerKey 9 12 ]
+[v _g_lashCurlerApp g_lashCurlerApp `S2941  1 s 21 g_lashCurlerApp ]
+"5 E:\ProjectTemp\lash curler\FMDIDE_Project\main.c
+[v _main main `(v  1 e 1 0 ]
+{
+"18
+} 0
+"283 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[v _LashCurlerApp_Task LashCurlerApp_Task `(v  1 e 1 0 ]
+{
+"285
+[v LashCurlerApp_Task@nowMs nowMs `ul  1 a 4 20 ]
+"294
+} 0
+"189 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[v _FT61_Board_GetTickMs FT61_Board_GetTickMs `(ul  1 e 4 0 ]
+{
+"192
+} 0
+"215 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[v _App_RunStateMachine App_RunStateMachine `(v  1 s 1 App_RunStateMachine ]
+{
+"218
+[v App_RunStateMachine@modeSelect modeSelect `E24  1 a 1 15 ]
+"217
+[v App_RunStateMachine@chargeState chargeState `E19  1 a 1 14 ]
+"215
+[v App_RunStateMachine@nowMs nowMs `ul  1 p 4 10 ]
+"262
+} 0
+"203 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[v _FT61_Board_ReadModeSelect FT61_Board_ReadModeSelect `(E24  1 e 1 0 ]
+{
+"214
+} 0
+"216
+[v _FT61_Board_GetChargeState FT61_Board_GetChargeState `(E19  1 e 1 0 ]
+{
+"227
+} 0
+"118 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[v _App_UpdatePowerKey App_UpdatePowerKey `(v  1 s 1 App_UpdatePowerKey ]
+{
+[s S2934 . 9 `uc 1 stablePressed 1 0 `uc 1 debounceTicks 1 1 `ul 1 pressStartMs 4 2 `uc 1 longPressReported 1 6 `uc 1 shortPressEvent 1 7 `uc 1 longPressEvent 1 8 ]
+"121
+[v App_UpdatePowerKey@powerKey powerKey `*.4S2934  1 a 1 7 ]
+"120
+[v App_UpdatePowerKey@rawPressed rawPressed `uc  1 a 1 6 ]
+"118
+[v App_UpdatePowerKey@nowMs nowMs `ul  1 p 4 2 ]
+"151
+} 0
+"194 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[v _FT61_Board_ReadPowerKeyPressed FT61_Board_ReadPowerKeyPressed `(uc  1 e 1 0 ]
+{
+"201
+} 0
+"191 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[v _App_UpdateHeating App_UpdateHeating `(v  1 s 1 App_UpdateHeating ]
+{
+"195
+[v App_UpdateHeating@targetTempC targetTempC `uc  1 a 1 6 ]
+"194
+[v App_UpdateHeating@currentBottomTempC currentBottomTempC `uc  1 a 1 5 ]
+"193
+[v App_UpdateHeating@currentTopTempC currentTopTempC `uc  1 a 1 4 ]
+"212
+} 0
+"229 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[v _FT61_Board_ReadTopTemperatureC FT61_Board_ReadTopTemperatureC `(uc  1 e 1 0 ]
+{
+"233
+} 0
+"235
+[v _FT61_Board_ReadBottomTemperatureC FT61_Board_ReadBottomTemperatureC `(uc  1 e 1 0 ]
+{
+"239
+} 0
+"66
+[v _FT61_Board_GetAdcData FT61_Board_GetAdcData `(ui  1 s 2 FT61_Board_GetAdcData ]
+{
+[v FT61_Board_GetAdcData@adcChannel adcChannel `uc  1 a 1 wreg ]
+"68
+[v FT61_Board_GetAdcData@adcControlValue adcControlValue `uc  1 a 1 6 ]
+"66
+[v FT61_Board_GetAdcData@adcChannel adcChannel `uc  1 a 1 wreg ]
+"70
+[v FT61_Board_GetAdcData@adcChannel adcChannel `uc  1 a 1 5 ]
+"80
+} 0
+"82
+[v _FT61_Board_ConvertNtcToTempC FT61_Board_ConvertNtcToTempC `(uc  1 s 1 FT61_Board_ConvertNtcToTempC ]
+{
+[v FT61_Board_ConvertNtcToTempC@adcValue adcValue `ui  1 p 2 2 ]
+"101
+} 0
+"67 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[v _App_ShowHeatLevel App_ShowHeatLevel `(v  1 s 1 App_ShowHeatLevel ]
+{
+[v App_ShowHeatLevel@mode mode `E24  1 a 1 wreg ]
+"69
+[v App_ShowHeatLevel@ledIndex ledIndex `uc  1 a 1 2 ]
+"70
+[v App_ShowHeatLevel@ledColor ledColor `E14  1 a 1 1 ]
+"67
+[v App_ShowHeatLevel@mode mode `E24  1 a 1 wreg ]
+[v App_ShowHeatLevel@level level `E9  1 p 1 8 ]
+"72
+[v App_ShowHeatLevel@mode mode `E24  1 a 1 0 ]
+"81
+} 0
+"43
+[v _App_GetModeColor App_GetModeColor `(E14  1 s 1 App_GetModeColor ]
+{
+[v App_GetModeColor@mode mode `E24  1 a 1 wreg ]
+[v App_GetModeColor@mode mode `E24  1 a 1 wreg ]
+"45
+[v App_GetModeColor@mode mode `E24  1 a 1 2 ]
+"54
+} 0
+"84
+[v _App_ShowChargeState App_ShowChargeState `(v  1 s 1 App_ShowChargeState ]
+{
+[v App_ShowChargeState@chargeState chargeState `E19  1 a 1 wreg ]
+"86
+[v App_ShowChargeState@ledIndex ledIndex `uc  1 a 1 9 ]
+"84
+[v App_ShowChargeState@chargeState chargeState `E19  1 a 1 wreg ]
+[v App_ShowChargeState@nowMs nowMs `ul  1 p 4 0 ]
+"88
+[v App_ShowChargeState@chargeState chargeState `E19  1 a 1 8 ]
+"115
+} 0
+"154
+[v _App_PowerOn App_PowerOn `(v  1 s 1 App_PowerOn ]
+{
+[v App_PowerOn@mode mode `E24  1 a 1 wreg ]
+[v App_PowerOn@mode mode `E24  1 a 1 wreg ]
+"156
+[v App_PowerOn@mode mode `E24  1 a 1 2 ]
+"159
+} 0
+"172
+[v _App_CycleHeatLevel App_CycleHeatLevel `(v  1 s 1 App_CycleHeatLevel ]
+{
+"188
+} 0
+"265
+[v _LashCurlerApp_Init LashCurlerApp_Init `(v  1 e 1 0 ]
+{
+"280
+} 0
+"162
+[v _App_PowerOff App_PowerOff `(v  1 s 1 App_PowerOff ]
+{
+"169
+} 0
+"57
+[v _App_SetAllLedsOff App_SetAllLedsOff `(v  1 s 1 App_SetAllLedsOff ]
+{
+"59
+[v App_SetAllLedsOff@ledIndex ledIndex `uc  1 a 1 8 ]
+"64
+} 0
+"251 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[v _FT61_Board_SetLed FT61_Board_SetLed `(v  1 e 1 0 ]
+{
+[v FT61_Board_SetLed@ledIndex ledIndex `uc  1 a 1 wreg ]
+[v FT61_Board_SetLed@ledIndex ledIndex `uc  1 a 1 wreg ]
+[v FT61_Board_SetLed@color color `E5  1 p 1 6 ]
+[v FT61_Board_SetLed@ledIndex ledIndex `uc  1 a 1 7 ]
+"285
+} 0
+"45
+[v _FT61_Board_SetDualColorLed FT61_Board_SetDualColorLed `(v  1 s 1 FT61_Board_SetDualColorLed ]
+{
+[v FT61_Board_SetDualColorLed@greenEnabled greenEnabled `uc  1 a 1 wreg ]
+[v FT61_Board_SetDualColorLed@greenEnabled greenEnabled `uc  1 a 1 wreg ]
+[v FT61_Board_SetDualColorLed@blueEnabled blueEnabled `uc  1 p 1 3 ]
+[v FT61_Board_SetDualColorLed@ledIndex ledIndex `uc  1 p 1 4 ]
+[v FT61_Board_SetDualColorLed@greenEnabled greenEnabled `uc  1 a 1 5 ]
+"64
+} 0
+"35
+[v _FT61_SetLed3GreenState FT61_SetLed3GreenState `(v  1 s 1 FT61_SetLed3GreenState ]
+{
+[v FT61_SetLed3GreenState@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_SetLed3GreenState@enabled enabled `uc  1 a 1 wreg ]
+"37
+[v FT61_SetLed3GreenState@enabled enabled `uc  1 a 1 2 ]
+"38
+} 0
+"40
+[v _FT61_SetLed3BlueState FT61_SetLed3BlueState `(v  1 s 1 FT61_SetLed3BlueState ]
+{
+[v FT61_SetLed3BlueState@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_SetLed3BlueState@enabled enabled `uc  1 a 1 wreg ]
+"42
+[v FT61_SetLed3BlueState@enabled enabled `uc  1 a 1 2 ]
+"43
+} 0
+"25
+[v _FT61_SetLed2GreenState FT61_SetLed2GreenState `(v  1 s 1 FT61_SetLed2GreenState ]
+{
+[v FT61_SetLed2GreenState@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_SetLed2GreenState@enabled enabled `uc  1 a 1 wreg ]
+"27
+[v FT61_SetLed2GreenState@enabled enabled `uc  1 a 1 2 ]
+"28
+} 0
+"30
+[v _FT61_SetLed2BlueState FT61_SetLed2BlueState `(v  1 s 1 FT61_SetLed2BlueState ]
+{
+[v FT61_SetLed2BlueState@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_SetLed2BlueState@enabled enabled `uc  1 a 1 wreg ]
+"32
+[v FT61_SetLed2BlueState@enabled enabled `uc  1 a 1 2 ]
+"33
+} 0
+"15
+[v _FT61_SetLed1GreenState FT61_SetLed1GreenState `(v  1 s 1 FT61_SetLed1GreenState ]
+{
+[v FT61_SetLed1GreenState@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_SetLed1GreenState@enabled enabled `uc  1 a 1 wreg ]
+"17
+[v FT61_SetLed1GreenState@enabled enabled `uc  1 a 1 2 ]
+"18
+} 0
+"20
+[v _FT61_SetLed1BlueState FT61_SetLed1BlueState `(v  1 s 1 FT61_SetLed1BlueState ]
+{
+[v FT61_SetLed1BlueState@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_SetLed1BlueState@enabled enabled `uc  1 a 1 wreg ]
+"22
+[v FT61_SetLed1BlueState@enabled enabled `uc  1 a 1 2 ]
+"23
+} 0
+"36 E:\ProjectTemp\lash curler\FMDIDE_Project\lash_curler_app.c
+[v _App_SetAllHeatersOff App_SetAllHeatersOff `(v  1 s 1 App_SetAllHeatersOff ]
+{
+"40
+} 0
+"241 E:\ProjectTemp\lash curler\FMDIDE_Project\ft61_board.c
+[v _FT61_Board_SetTopHeaterEnabled FT61_Board_SetTopHeaterEnabled `(v  1 e 1 0 ]
+{
+[v FT61_Board_SetTopHeaterEnabled@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_Board_SetTopHeaterEnabled@enabled enabled `uc  1 a 1 wreg ]
+"243
+[v FT61_Board_SetTopHeaterEnabled@enabled enabled `uc  1 a 1 2 ]
+"244
+} 0
+"246
+[v _FT61_Board_SetBottomHeaterEnabled FT61_Board_SetBottomHeaterEnabled `(v  1 e 1 0 ]
+{
+[v FT61_Board_SetBottomHeaterEnabled@enabled enabled `uc  1 a 1 wreg ]
+[v FT61_Board_SetBottomHeaterEnabled@enabled enabled `uc  1 a 1 wreg ]
+"248
+[v FT61_Board_SetBottomHeaterEnabled@enabled enabled `uc  1 a 1 2 ]
+"249
+} 0
+"158
+[v _FT61_Board_Timer0Initial FT61_Board_Timer0Initial `(v  1 e 1 0 ]
+{
+"165
+} 0
+"126
+[v _FT61_Board_PowerInitial FT61_Board_PowerInitial `(v  1 e 1 0 ]
+{
+"156
+} 0
+"167
+[v _FT61_Board_AdcInitial FT61_Board_AdcInitial `(v  1 e 1 0 ]
+{
+"187
+} 0
+"112
+[v _FT61_Board_DelayMs FT61_Board_DelayMs `(v  1 e 1 0 ]
+{
+[v FT61_Board_DelayMs@timeMs timeMs `uc  1 a 1 wreg ]
+"115
+[v FT61_Board_DelayMs@j j `uc  1 a 1 4 ]
+"114
+[v FT61_Board_DelayMs@i i `uc  1 a 1 3 ]
+"112
+[v FT61_Board_DelayMs@timeMs timeMs `uc  1 a 1 wreg ]
+"117
+[v FT61_Board_DelayMs@timeMs timeMs `uc  1 a 1 2 ]
+"124
+} 0
+"103
+[v _ISR ISR `II(v  1 e 1 0 ]
+{
+"110
+} 0

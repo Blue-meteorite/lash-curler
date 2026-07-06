@@ -1,0 +1,1 @@
+ ft61_board.d  ft61_board.p1:  ft61_board.c ft61_board.h project_types.h ft61fc65a_regs.h board_config.h
